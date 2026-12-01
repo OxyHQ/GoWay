@@ -58,10 +58,16 @@ export default function Root({ children }: PropsWithChildren) {
         <meta property="og:image" content="https://goway.to/social-cover.jpg?v=ec71a94b9a" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="A passenger runs toward a bright red bus carrying the blue GoWay emblem." />
+        <meta
+          property="og:image:alt"
+          content="A passenger runs toward a bright red bus carrying the blue GoWay emblem."
+        />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:image" content="https://goway.to/social-cover.jpg?v=ec71a94b9a" />
-        <meta name="twitter:image:alt" content="A passenger runs toward a bright red bus carrying the blue GoWay emblem." />
+        <meta
+          name="twitter:image:alt"
+          content="A passenger runs toward a bright red bus carrying the blue GoWay emblem."
+        />
         <meta property="og:site_name" content="GoWay" />
 
         <ScrollViewStyleReset />
