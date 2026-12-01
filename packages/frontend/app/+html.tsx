@@ -36,13 +36,8 @@ import type { PropsWithChildren } from 'react';
  *    exactly why that file is at the root and not only under `/brand/`. With
  *    nothing there, iOS screenshots the page.
  *
- * What genuinely cannot be delivered this way is `og:image`: a link unfurler
- * does not run JavaScript, so a share card needs the tag in the served HTML.
- * `https://goway.to/brand/goway-og.png` is generated and served, ready for the
- * day this file is live; until then a link to goway.to unfurls without a card.
- * The fix is `output: 'static'`, not a hand-rolled HTML rewrite in the Worker —
- * see `wrangler.toml` on why widening `run_worker_first` is a bigger decision
- * than it looks.
+ * The single-output share card lives in public/index.html. Keep the static
+ * rendering template below consistent if the app changes output modes.
  */
 export default function Root({ children }: PropsWithChildren) {
   return (
@@ -60,9 +55,19 @@ export default function Root({ children }: PropsWithChildren) {
             reads. See the limit recorded on `GOWAY_MARK`. */}
         <link rel="icon" type="image/svg+xml" href="/brand/goway-mark.svg" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-        <meta property="og:image" content="https://goway.to/brand/goway-og.png" />
+        <meta property="og:image" content="https://goway.to/social-cover.jpg?v=ec71a94b9a" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
+        <meta
+          property="og:image:alt"
+          content="A passenger runs toward a bright red bus carrying the blue GoWay emblem."
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:image" content="https://goway.to/social-cover.jpg?v=ec71a94b9a" />
+        <meta
+          name="twitter:image:alt"
+          content="A passenger runs toward a bright red bus carrying the blue GoWay emblem."
+        />
         <meta property="og:site_name" content="GoWay" />
 
         <ScrollViewStyleReset />
