@@ -395,8 +395,8 @@ repository (a private one: $0.016/runner-minute, 4 vCPU).
 # 2. Publish (dated keys, read back and hashed):
 gh workflow run build-satellite-tiles.yml -f sets=blue-marble-2004,worldcover-2021 -f publish=true
 gh workflow run build-satellite-tiles.yml -f sets=icgc-ortofoto-2025 -f cells_per_job=24 -f publish=true
-# 3. Serve: uncomment MAP_SATELLITE_MANIFEST = "satellite/manifest.json" in
-#    packages/frontend/wrangler.toml and merge (the frontend deploy ships it). Check
+# 3. Serve: set MAP_SATELLITE_MANIFEST = "satellite/manifest.json" under a
+#    [vars] table in packages/frontend/wrangler.toml (there is none now) and merge (the frontend deploy ships it). Check
 #    https://goway.to/map/satellite/coverage.json and /map/satellite/detail/16/33166/24476.webp
 # By hand, from a local build (same script, same rules):
 OBJECT_PREFIXES=satellite MANIFEST_KEY=satellite/manifest.json \

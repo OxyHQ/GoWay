@@ -34,6 +34,11 @@ import worker, {
   serveTerrain,
   serveTile,
 } from '@goway/map-service/index.js';
+import {
+  MAP_GLYPH_UPSTREAM,
+  MAP_TERRAIN_UPSTREAM,
+  MAP_TILE_UPSTREAM,
+} from '@goway/map-service/config.js';
 import { MAPTERHORN_ENDPOINTS } from '../../lib/map/provider.ts';
 import {
   UPSTREAM_FONTSTACK as BUILD_UPSTREAM_FONTSTACK,
@@ -44,7 +49,9 @@ const TILEJSON = 'https://tiles.openfreemap.org/planet';
 const GLYPHS = 'https://tiles.openfreemap.org/fonts/{fontstack}/{range}.pbf';
 const BUILD = 'https://tiles.openfreemap.org/planet/20260913_164504_pt/{z}/{x}/{y}.pbf';
 
-const env = { MAP_TILE_UPSTREAM: TILEJSON, MAP_GLYPH_UPSTREAM: GLYPHS };
+// The upstreams are constants in `map-service/src/config.js`, not bindings, so
+// the environment carries none of them.
+const env = {};
 const ctx = { waitUntil: () => {} };
 
 let fetched = [];
@@ -212,15 +219,9 @@ describe('serveTile', () => {
     expect(response.headers.get('access-control-allow-origin')).toBe('*');
   });
 
-  test('answers 503 rather than substituting a hardcoded upstream of its own', async () => {
-    const response = await serveTile(
-      new URL('https://goway.to/map/tiles/4/8/5.pbf'),
-      new Request('https://goway.to/map/tiles/4/8/5.pbf'),
-      { MAP_GLYPH_UPSTREAM: GLYPHS },
-      ctx,
-    );
-    expect(response.status).toBe(503);
-    expect(fetched).toEqual([]);
+  test('asks the upstream config.js names, with nothing in the environment', () => {
+    expect(MAP_TILE_UPSTREAM).toBe(TILEJSON);
+    expect(MAP_GLYPH_UPSTREAM).toBe(GLYPHS);
   });
 
   test('answers 502 when the upstream index cannot be read', async () => {
@@ -346,11 +347,8 @@ describe('the build and the Worker agree about the fallback', () => {
     expect(BUILD_UPSTREAM_FONTSTACK).toEqual(UPSTREAM_FONTSTACK);
   });
 
-  test('and to the same upstream host as wrangler.toml deploys', async () => {
-    const wrangler = await Bun.file(new URL('../../wrangler.toml', import.meta.url)).text();
-    const declared = /MAP_GLYPH_UPSTREAM\s*=\s*"([^"]+)"/.exec(wrangler);
-    expect(declared).not.toBeNull();
-    expect(UPSTREAM_GLYPH_TEMPLATE).toBe(declared[1]);
+  test('and to the same upstream the Worker proxies (config.js)', () => {
+    expect(UPSTREAM_GLYPH_TEMPLATE).toBe(MAP_GLYPH_UPSTREAM);
   });
 });
 
@@ -392,7 +390,7 @@ describe('a stored gzip tile reaches the browser as the archive stores it', () =
 
 describe('serveTerrain, proxied', () => {
   const TERRAIN = 'https://tiles.mapterhorn.com/{z}/{x}/{y}.webp';
-  const terrainEnv = { MAP_TERRAIN_UPSTREAM: TERRAIN };
+  const terrainEnv = {};
   const request = (path, method = 'GET') => new Request(`https://goway.to${path}`, { method });
   const serve = (path, e = terrainEnv) => {
     const r = request(path);
@@ -440,12 +438,6 @@ describe('serveTerrain, proxied', () => {
     expect(fetched).toEqual([]);
   });
 
-  test('answers 503 rather than inventing an upstream', async () => {
-    const response = await serve('/map/terrain/1/0/0.webp', {});
-    expect(response.status).toBe(503);
-    expect(fetched).toEqual([]);
-  });
-
   test('the entry point routes /map/terrain/ to it', async () => {
     upstream.set('https://tiles.mapterhorn.com/0/0/0.webp', () => new Response('webp'));
     const response = await worker.fetch(request('/map/terrain/0/0/0.webp'), { ...terrainEnv }, ctx);
@@ -453,11 +445,10 @@ describe('serveTerrain, proxied', () => {
     expect(fetched).toEqual(['https://tiles.mapterhorn.com/0/0/0.webp']);
   });
 
-  test('wrangler.toml proxies the upstream provider.ts names, and lets the Worker run first', async () => {
+  test('the Worker proxies the upstream provider.ts names, and wrangler.toml lets it run first', async () => {
     const wrangler = await Bun.file(new URL('../../wrangler.toml', import.meta.url)).text();
-    expect(/MAP_TERRAIN_UPSTREAM\s*=\s*"([^"]+)"/.exec(wrangler)?.[1]).toBe(
-      MAPTERHORN_ENDPOINTS.tiles,
-    );
+    expect(MAP_TERRAIN_UPSTREAM).toBe(MAPTERHORN_ENDPOINTS.tiles);
+    expect(MAP_TERRAIN_UPSTREAM).toBe(TERRAIN);
     expect(/run_worker_first\s*=\s*\[[^\]]*"\/map\/terrain\/\*"/.test(wrangler)).toBe(true);
   });
 });

@@ -350,7 +350,7 @@ now lives at that offset, which is a directory decoded as a tile or a tile from
 somewhere else on Earth. So:
 
 1. upload to a **new** key (`basemap/planet-YYYYMMDD.pmtiles`);
-2. point `MAP_TILE_ARCHIVE` in `wrangler.toml` at it and deploy;
+2. point the `MAP_TILE_ARCHIVE` constant in `packages/map-service/src/config.js` at it and deploy;
 3. delete the old object once the deploy is live.
 
 Step 2 is also the rollback. The Worker's edge cache key names the archive key,
@@ -363,7 +363,7 @@ planet from every warm colo.
 R2 is **not enabled** on the Oxy Cloudflare account (the API answers
 `Please enable R2 through the Cloudflare Dashboard`), so the `[[r2_buckets]]`
 block in `wrangler.toml` is commented out and the Worker falls back to proxying
-`MAP_TILE_UPSTREAM`. `wrangler deploy` refuses a binding to a bucket that does
+`MAP_TILE_UPSTREAM` (`packages/map-service/src/config.js`). `wrangler deploy` refuses a binding to a bucket that does
 not exist, and a deploy that failed there would take `goway.to` down for a
 change meant to be invisible.
 
@@ -372,9 +372,9 @@ change meant to be invisible.
 3. R2 → *Manage API tokens* → an access key pair (**not** the Workers API
    token), exported as `AWS_ACCESS_KEY_ID` / `AWS_SECRET_ACCESS_KEY`, then
    `map:tiles:upload`.
-4. Delete the `# ` from the three `[[r2_buckets]]` lines and from
-   `MAP_TILE_ARCHIVE` inside `[vars]`, set the key, merge. Both states were
-   checked with `wrangler deploy --dry-run`.
+4. Delete the `# ` from the three `[[r2_buckets]]` lines, set the
+   `MAP_TILE_ARCHIVE` constant in `packages/map-service/src/config.js` to the
+   key, merge. Both states were checked with `wrangler deploy --dry-run`.
 5. Once it has been live long enough to trust, delete `MAP_TILE_UPSTREAM`, the
    fallback in `worker/index.js` and `OPENFREEMAP_ENDPOINTS` from
    `lib/map/provider.ts` — in one commit, because each exists only for the

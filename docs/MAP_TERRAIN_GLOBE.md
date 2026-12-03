@@ -27,7 +27,7 @@ The elevation tiles come from GoWay's own Worker route,
 | Flags | The map-feature registry's `globe` and `terrain` (`lib/map/mapFeatures.ts`, [`MAP_FEATURES.md`](./MAP_FEATURES.md)): the person's choice in the settings modal, and `?globe=`/`?terrain=` in a development build; read live through `components/map/reliefFlags.ts` (`useMapRelief`) |
 | Style fragments (pure, spec-validated) | `lib/map/style/relief.ts` — DEM sources, hillshade, terrain, sky, globe outline, space |
 | DEM endpoint, vendor, credit | `lib/map/provider.ts` (`GOWAY_MAP_PATHS.terrain`, `MAPTERHORN_ENDPOINTS`, `TERRAIN_ATTRIBUTION_LINK`, `resolveTerrainTileUrl`) |
-| Worker route | `worker/index.js` → `serveTerrain`; `wrangler.toml` (`run_worker_first`, `MAP_TERRAIN_UPSTREAM`, optional `MAP_TERRAIN_ARCHIVE`) |
+| Worker route | `worker/index.js` → `serveTerrain`; `wrangler.toml` (`run_worker_first`), `map-service/src/config.js` (`MAP_TERRAIN_UPSTREAM`), optional `MAP_TERRAIN_ARCHIVE` binding |
 | Web adapter (lazy chunk) | `components/map/reliefLayer.web.ts`, loaded by `MapCanvas.web.tsx` |
 | Buildings on terrain | `components/map/engine/city3d/terrainGround.ts` (pure), `components/map/city3dGround.web.ts` (MapLibre side) |
 | Native hillshade | `components/map/MapCanvas.native.tsx` |

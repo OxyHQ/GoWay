@@ -1,12 +1,5 @@
 /** Serve the production terrain adapter from Metro, with deployment configuration. */
-const { readFileSync } = require('node:fs');
-const { resolve } = require('node:path');
-
 function withDevTerrain(config) {
-  const wrangler = readFileSync(resolve(__dirname, '../wrangler.toml'), 'utf8');
-  const upstream =
-    process.env.MAP_TERRAIN_UPSTREAM ??
-    /^MAP_TERRAIN_UPSTREAM\s*=\s*"([^"]+)"/m.exec(wrangler)?.[1];
   const previous = config.server?.enhanceMiddleware;
   let adapter;
   return {
@@ -29,7 +22,7 @@ function withDevTerrain(config) {
               const result = await serveTerrain(
                 url,
                 new Request(url, { method: request.method }),
-                { MAP_TERRAIN_UPSTREAM: upstream },
+                {},
                 { waitUntil() {} },
               );
               const headers = Object.fromEntries(result.headers);

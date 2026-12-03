@@ -971,7 +971,7 @@ compiles any area; no `--area`/`--bbox` compiles the whole extract.
 it: regional archives under dated keys, `/map/city/*` and `/map/city-roads/*`
 in the Worker (`worker/city.js`) by manifest, `/map/city/coverage.json` as the
 union of the regions' tiles, the archives and receipts served for the ODbL,
-and the CI workflow — all inert until the owner sets `MAP_CITY_MANIFEST`
+and the CI workflow — all inert until the owner turned on `MAP_CITY_MANIFEST` (a constant in `map-service/src/config.js`)
 ([Approval](./MAP_CITY_PLANET.md#approval)). The plan as first written, kept
 for its reasons:
 
