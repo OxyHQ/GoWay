@@ -193,7 +193,7 @@ export const OPTICAL_SIZE = 14;
  * It matters here and not only there because it decides what "complete" means:
  * `Inter SemiBold` falls back to `Noto Sans Bold`, so its holes are Noto Sans
  * BOLD's code points, not Regular's. `UPSTREAM_GLYPH_TEMPLATE` is the other
- * half of the same duplication — `wrangler.toml`'s `MAP_GLYPH_UPSTREAM` — and
+ * half of the same duplication — the Worker's `MAP_GLYPH_UPSTREAM` (`map-service/src/config.js`) — and
  * the build refuses to run against a fallback manifest fetched from anywhere
  * else, because "complete" measured against a font nobody serves is not a
  * measurement of anything.

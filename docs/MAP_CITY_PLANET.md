@@ -14,7 +14,7 @@ owner's remaining steps are at the end ([Approval](#approval)).
 | Ownership: a region's tiles, from its polygon | `scripts/citygen/ownership.ts`; the tree format in `worker/coverageTree.js` |
 | One region → two archives + receipts + manifest entry | `scripts/build-city-region.ts` (`map:city-region`); compilers take `--ownership=` (`citygen/regionArchive.ts`) |
 | Manifest | `scripts/build-city-manifest.ts` (`map:city-manifest`) |
-| Worker | `worker/city.js`, routed from `worker/index.js`; `wrangler.toml` (`run_worker_first`, `MAP_CITY_MANIFEST`) |
+| Worker | `worker/city.js`, routed from `worker/index.js`; `wrangler.toml` (`run_worker_first`), `map-service/src/config.js` (`MAP_CITY_MANIFEST`) |
 | Client | `fetchCityCoverage` (`components/map/city3dLayer.web.ts`), `engine/city3d/coverageIndex.ts` |
 | CI | `.github/workflows/build-city-tiles.yml`, matrix from `scripts/city-batches.ts` |
 | Tests | `worker/__tests__/city.test.js`, `scripts/__tests__/cityPlanet.test.ts`, `components/map/__tests__/city3dSources.test.ts`, `city3dCitySource.test.ts` |
@@ -199,8 +199,9 @@ the bucket's distance, not the Worker; closing it means data nearer the
 reader (a replica, or leaf directories in a global store), which is a
 Cloudflare-resource decision.
 
-**Off until configured.** With `MAP_CITY_MANIFEST` unset — production now —
-every tile is 404, the coverage document covers nothing (the client draws the
+**Off until configured.** Without the `MAP_TILES` bucket binding (the
+manifest key, `MAP_CITY_MANIFEST` in `packages/map-service/src/config.js`, is a
+constant and is set; it has been on in production since 2026-10-12) every tile is 404, the coverage document covers nothing (the client draws the
 basemap's buildings, as today), and no request touches storage. The production
 document carries no `archives` boxes, so a client that only knew boxes would
 see no coverage rather than a region's bounding box.
@@ -329,7 +330,7 @@ buildings inside its rectangle) — the planner sizes by extract bytes alone.
 Portugal, end to end, on the build machine: `map:city-region` (both archives,
 verified, entry) → `map:city-manifest` → the objects put in a local R2
 (`wrangler r2 object put --local`) → **the real Worker** under
-`wrangler dev` with the repository's `wrangler.toml`, `MAP_CITY_MANIFEST` set
+`wrangler dev` with the repository's `wrangler.toml` and `MAP_CITY_MANIFEST` (the `config.js` default; `--var` overrides it)
 and a web export with the city flags on. Answers: tile 200 (169 kB decoded),
 road tile 200, owned sea 204, Spain 404, z14 404, coverage, manifest, a receipt
 and a 206 range of an archive from `/map/city/data`, and the basemap still
@@ -405,7 +406,7 @@ regions whose OSM `height` held elevations and Catalonia (Pla d'en Coll's
 
 Steps 1–3 were done by hand for the first three regions (above) with the
 account's Cloudflare API token instead of R2 keys; steps 4–5 are the PR that
-set `MAP_CITY_MANIFEST` and added the database to `/attribution`. In order:
+turned the manifest on and added the database to `/attribution`. In order:
 
 1. **R2 credentials.** None to create: the workflow uploads with
    `wrangler r2 object put` and the org's `CLOUDFLARE_API_TOKEN`, which must
@@ -414,8 +415,9 @@ set `MAP_CITY_MANIFEST` and added the database to `/attribution`. In order:
    false`; read the artifacts (entries, receipts, manifest).
 3. **A first published region**: the same with `publish: true`. Check
    `city/manifest.json`, the archive and its receipt in the bucket.
-4. **Serve it**: uncomment `MAP_CITY_MANIFEST = "city/manifest.json"` in
-   `packages/frontend/wrangler.toml` and merge (the frontend deploy ships it).
+4. **Serve it**: `MAP_CITY_MANIFEST = 'city/manifest.json'` in
+   `packages/map-service/src/config.js` (it was a `wrangler.toml` variable
+   until that moved into code); the frontend deploy ships it.
    Check `https://goway.to/map/city/coverage.json`, a Lisbon tile
    (`/map/city/15/15533/12556.pbf`), `/map/city/manifest.json` and a
    `/map/city/data/…` receipt.
@@ -437,7 +439,7 @@ set `MAP_CITY_MANIFEST` and added the database to `/attribution`. In order:
 9. **Housekeeping**: after a new manifest has been live a while, delete the
    keys its run listed as retired. Rollback is copying a
    `city/manifests/<stamp>.json` over `city/manifest.json` (≤ 6 minutes to
-   reach every colo) or commenting out `MAP_CITY_MANIFEST` and deploying.
+   reach every colo) or pointing the `MAP_CITY_MANIFEST` constant at a manifest that lists no regions and deploying.
 
 ## Limits and next steps
 

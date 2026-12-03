@@ -37,6 +37,7 @@ import {
   encodeCoverageTree,
   FULL,
 } from '@goway/map-service/coverageTree.js';
+import { MAP_CITY_MANIFEST } from '@goway/map-service/config.js';
 import * as workerModule from '@goway/map-service/index.js';
 import { forgetDirectories } from '@goway/map-service/tiles.js';
 
@@ -342,15 +343,22 @@ function parseFixture() {
 }
 
 describe('off until configured', () => {
-  test('no manifest key: every tile 404 and a coverage that covers nothing, storage untouched', async () => {
-    const e = { MAP_TILES: bucket(fixture().objects) };
+  test('no R2 bucket bound: every tile 404 and a coverage that covers nothing', async () => {
+    const e = {};
     expect((await get(tile(100, 200), e)).status).toBe(404);
     const coverage = await get('/map/city/coverage.json', e);
     expect(coverage.status).toBe(200);
     expect(await coverage.json()).toEqual({ schema: 2, regions: [], tiles: null });
     expect((await get('/map/city/manifest.json', e)).status).toBe(404);
     expect((await get(`/map/city/data/city/${STAMP}/test/alpha.pmtiles`, e)).status).toBe(404);
-    expect(e.MAP_TILES.reads).toEqual([]);
+  });
+
+  test('no manifest key in the environment: the constant in config.js names the manifest', async () => {
+    const { MAP_TILES } = env(fixture().objects);
+    expect(MAP_CITY_MANIFEST).toBe(MANIFEST_KEY);
+    const e = { MAP_TILES };
+    expect((await get('/map/city/manifest.json', e)).status).toBe(200);
+    expect(e.MAP_TILES.reads).toEqual([MANIFEST_KEY]);
   });
 
   test('a broken manifest: tiles 502, coverage not-ok (the client then draws the basemap)', async () => {

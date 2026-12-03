@@ -55,9 +55,8 @@
  *
  * ## The upstream proxy is still here, and only as a rollback
  *
- * If `MAP_TILES` (the R2 binding) or `MAP_TILE_ARCHIVE` (the object key) is
- * missing, {@link serveTile} falls back to proxying `MAP_TILE_UPSTREAM`
- * exactly as before. That is not indecision: R2 is a bucket a human has to
+ * If `MAP_TILES` (the R2 binding) is missing, {@link serveTile} falls back to
+ * proxying `MAP_TILE_UPSTREAM` (`config.js`) exactly as before. That is not indecision: R2 is a bucket a human has to
  * create, and a deployment that went out before the bucket existed must serve
  * a map rather than a 503. Delete the fallback once the bucket has been live
  * long enough to trust, and delete `MAP_TILE_UPSTREAM` with it.
@@ -70,6 +69,12 @@
  */
 
 import { serveCity } from './city.js';
+import {
+  MAP_GLYPH_UPSTREAM,
+  MAP_TERRAIN_UPSTREAM,
+  MAP_TILE_UPSTREAM,
+  tileArchiveKey,
+} from './config.js';
 import { createContourService, serveContours } from './contours.js';
 import { archiveSource, serveArchiveTile } from './tiles.js';
 import { serveSatellite } from './satellite.js';
@@ -298,7 +303,7 @@ const MAX_TILE_ZOOM = 14;
  * like any other answer: absent from an archive key is absent forever.
  */
 function serveTileFromArchive(z, x, y, request, env, ctx) {
-  const key = env.MAP_TILE_ARCHIVE;
+  const key = tileArchiveKey(env);
   return serveArchiveTile({
     request,
     ctx,
@@ -322,20 +327,8 @@ function serveTileFromArchive(z, x, y, request, env, ctx) {
  * The rollback path, kept for exactly as long as it takes to trust the bucket.
  * Everything it was and everything it was not is in this file's header.
  */
-async function proxyTile(z, x, y, request, env, ctx) {
-  const upstreamTileJson = env.MAP_TILE_UPSTREAM;
-  if (!upstreamTileJson) {
-    return new Response(
-      'Neither an R2 tile archive (MAP_TILES + MAP_TILE_ARCHIVE) nor MAP_TILE_UPSTREAM is ' +
-        'configured for this deployment.',
-      {
-        status: 503,
-        headers: { ...publicHeaders(0), 'content-type': 'text/plain; charset=utf-8' },
-      },
-    );
-  }
-
-  const template = await upstreamTileTemplate(upstreamTileJson, ctx);
+async function proxyTile(z, x, y, request, ctx) {
+  const template = await upstreamTileTemplate(MAP_TILE_UPSTREAM, ctx);
   if (!template) {
     return new Response('The upstream tile index could not be read.', {
       status: 502,
@@ -378,10 +371,10 @@ async function serveTile(url, request, env, ctx) {
   const span = 2 ** z;
   if (x >= span || y >= span) return notFound('Tile coordinate outside the world at that zoom.');
 
-  if (env.MAP_TILES && env.MAP_TILE_ARCHIVE) {
+  if (env.MAP_TILES) {
     return serveTileFromArchive(z, x, y, request, env, ctx);
   }
-  return proxyTile(z, x, y, request, env, ctx);
+  return proxyTile(z, x, y, request, ctx);
 }
 
 /**
@@ -393,7 +386,7 @@ async function serveTile(url, request, env, ctx) {
  * `MAP_TILES` bucket — Mapterhorn's own `planet.pmtiles`, z0–12, 356 GB),
  * because then no viewer's request leaves Cloudflare. Otherwise, and for a
  * tile the archive does not hold (the regional tiles above its z12), a proxy of
- * `MAP_TERRAIN_UPSTREAM`, Mapterhorn's public endpoint: it publishes no usage
+ * `MAP_TERRAIN_UPSTREAM` (`config.js`), Mapterhorn's public endpoint: it publishes no usage
  * policy and logs every caller's IP, referrer and user agent, so the browser
  * must not talk to it directly — through here it sees Cloudflare, and the
  * edge cache answers most requests without asking at all.
@@ -417,22 +410,10 @@ async function serveTerrain(url, request, env, ctx) {
 
   if (env.MAP_TILES && env.MAP_TERRAIN_ARCHIVE) {
     const archived = await serveTerrainFromArchive(z, x, y, request, env, ctx);
-    if (archived.status !== 404 || !env.MAP_TERRAIN_UPSTREAM) return archived;
+    if (archived.status !== 404) return archived;
   }
 
-  const upstream = env.MAP_TERRAIN_UPSTREAM;
-  if (!upstream?.includes('{z}')) {
-    return new Response(
-      'Neither an R2 elevation archive (MAP_TILES + MAP_TERRAIN_ARCHIVE) nor MAP_TERRAIN_UPSTREAM ' +
-        'is configured for this deployment.',
-      {
-        status: 503,
-        headers: { ...publicHeaders(0), 'content-type': 'text/plain; charset=utf-8' },
-      },
-    );
-  }
-  const target = upstream
-    .replace('{z}', String(z))
+  const target = MAP_TERRAIN_UPSTREAM.replace('{z}', String(z))
     .replace('{x}', String(x))
     .replace('{y}', String(y));
   const response = await fetch(target, {
@@ -507,12 +488,12 @@ async function serveGlyphs(url, request, env) {
   }
 
   const upstreamStack = UPSTREAM_FONTSTACK[fontstack];
-  const upstreamGlyphs = env.MAP_GLYPH_UPSTREAM;
-  if (!upstreamStack || !upstreamGlyphs) return notFound('No glyphs for that fontstack and range.');
+  if (!upstreamStack) return notFound('No glyphs for that fontstack and range.');
 
-  const target = upstreamGlyphs
-    .replace('{fontstack}', encodeURIComponent(upstreamStack))
-    .replace('{range}', `${start}-${end}`);
+  const target = MAP_GLYPH_UPSTREAM.replace(
+    '{fontstack}',
+    encodeURIComponent(upstreamStack),
+  ).replace('{range}', `${start}-${end}`);
 
   const upstream = await fetch(target, {
     cf: { cacheEverything: true, cacheTtl: GLYPH_EDGE_TTL_SECONDS },

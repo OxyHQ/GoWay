@@ -466,7 +466,7 @@ describe('what the entry module exports', () => {
 });
 
 describe('the rollback path', () => {
-  test('proxies the upstream when no archive is bound', async () => {
+  test('proxies the upstream (config.js) when no archive is bound', async () => {
     // The state of any deployment made before the R2 bucket exists. It must
     // serve a map, not a 503.
     const asked = [];
@@ -481,21 +481,9 @@ describe('the rollback path', () => {
       return new Response('tile', { status: 200 });
     };
     const request = tileRequest(14, 8290, 6119);
-    const response = await serveTile(
-      new URL(request.url),
-      request,
-      { MAP_TILE_UPSTREAM: 'https://tiles.openfreemap.org/planet' },
-      ctx,
-    );
+    const response = await serveTile(new URL(request.url), request, {}, ctx);
     expect(response.status).toBe(200);
     expect(asked).toContain('https://up.example/14/8290/6119.pbf');
-  });
-
-  test('says so plainly when neither backend is configured', async () => {
-    const request = tileRequest(0, 0, 0);
-    const response = await serveTile(new URL(request.url), request, {}, ctx);
-    expect(response.status).toBe(503);
-    expect(await response.text()).toMatch(/MAP_TILES/);
   });
 });
 
@@ -503,9 +491,6 @@ describe('serving an elevation tile from R2', () => {
   const env = (archive) => ({
     MAP_TILES: bucketOver(archive),
     MAP_TERRAIN_ARCHIVE: 'terrain/test.pmtiles',
-    // Present: asked only for a tile the archive does not hold (the regional
-    // tiles above the worldwide archive's z12).
-    MAP_TERRAIN_UPSTREAM: 'https://upstream.example/{z}/{x}/{y}.webp',
   });
   const terrainRequest = (z, x, y) =>
     new Request(`https://goway.to/map/terrain/${z}/${x}/${y}.webp`);
@@ -534,18 +519,8 @@ describe('serving an elevation tile from R2', () => {
     const request = terrainRequest(14, 8280, 6100);
     const response = await serveTerrain(new URL(request.url), request, e, ctx);
     expect(response.status).toBe(200);
-    expect(asked).toEqual(['https://upstream.example/14/8280/6100.webp']);
-  });
-
-  test('with no upstream, a tile the archive does not hold is a 404: flat ground, not an error', async () => {
-    globalThis.fetch = () => {
-      throw new Error('there is no upstream to ask');
-    };
-    const { MAP_TERRAIN_UPSTREAM: _unused, ...archiveOnly } = env(
-      buildArchive(new Map([['12/2069/1525', TILE_BODY]])),
-    );
-    const request = terrainRequest(12, 2070, 1525);
-    const response = await serveTerrain(new URL(request.url), request, archiveOnly, ctx);
-    expect(response.status).toBe(404);
+    // The upstream is asked only for a tile the archive does not hold (the
+    // regional tiles above the worldwide archive's z12).
+    expect(asked).toEqual(['https://tiles.mapterhorn.com/14/8280/6100.webp']);
   });
 });

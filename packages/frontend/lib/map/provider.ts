@@ -162,8 +162,8 @@ export interface MapSourceConfig {
  *     of any deployment made before the bucket exists. `MAP_GLYPH_UPSTREAM` is
  *     not a rollback and is not going anywhere yet: Inter covers Latin, Greek
  *     and Cyrillic, and a Tokyo label with no `name:latin` still falls through
- *     to the upstream Noto ranges. The Worker takes both from `wrangler.toml`
- *     → `[vars]` rather than importing this module — a Worker and an Expo
+ *     to the upstream Noto ranges. The Worker takes both from
+ *     `map-service/src/config.js` rather than importing this module — a Worker and an Expo
  *     bundle share no build — so the two values must agree, and each file
  *     names the other.
  *  2. {@link OPENFREEMAP_SOURCE}, the escape hatch. Selecting it with
@@ -296,7 +296,7 @@ export const ATTRIBUTION_HTML =
  * domain licence, commercial use included. Its public endpoint carries no
  * usage policy GoWay could rely on and logs every caller's IP, referrer and
  * user agent for 30 days, so the browser does not talk to it: the Worker reads
- * `MAP_TERRAIN_UPSTREAM` (`wrangler.toml`, which must agree with this value)
+ * `MAP_TERRAIN_UPSTREAM` (`map-service/src/config.js`, which must agree with this value)
  * only while no R2 archive is configured, and the production path is
  * Mapterhorn's own `planet.pmtiles` (z0–12, 356 GB) in GoWay's bucket. See
  * `docs/MAP_TERRAIN_GLOBE.md` → "The DEM".

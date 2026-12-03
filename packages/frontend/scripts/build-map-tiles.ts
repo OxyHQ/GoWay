@@ -667,9 +667,9 @@ export async function verify(archivePath: string, area: string): Promise<Verific
  * mid-request against does not produce a stale tile, it produces a read of
  * whatever now lives at that offset — a directory decoded as a tile, or a tile
  * from somewhere else on Earth. So a new build goes to a NEW key, the Worker's
- * `MAP_TILE_ARCHIVE` var is pointed at it, and the old key is deleted only
- * after that deploy is live. The cutover is a var change, which is also what
- * makes it a rollback.
+ * `MAP_TILE_ARCHIVE` constant (`packages/map-service/src/config.js`) is pointed
+ * at it, and the old key is deleted only after that deploy is live. The
+ * cutover is a one-line change, which is also what makes it a rollback.
  *
  * ## Why `aws s3` and not `wrangler r2 object put`
  *
@@ -714,7 +714,7 @@ async function upload(archivePath: string, key: string): Promise<void> {
   );
   console.log(`· uploaded to s3://${bucket}/${key}`);
   console.log(
-    `· now set MAP_TILE_ARCHIVE = "${key}" in packages/frontend/wrangler.toml and deploy`,
+    `· now set MAP_TILE_ARCHIVE = '${key}' in packages/map-service/src/config.js and deploy`,
   );
 }
 

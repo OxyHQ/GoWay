@@ -34,11 +34,11 @@
  *
  * ## Off until configured
  *
- * Nothing here runs a request against storage unless `MAP_CITY_MANIFEST`
- * names the manifest's key in the `MAP_TILES` bucket. Unset — the state of
- * production until the owner flips it — every tile is 404 and the coverage
+ * Nothing here runs a request against storage unless the `MAP_TILES`
+ * bucket is bound; the manifest's key in it is `MAP_CITY_MANIFEST`
+ * (`config.js`). Without the bucket every tile is 404 and the coverage
  * document covers nothing, so a client with the city-tile flag on draws the
- * basemap's buildings exactly as it does today.
+ * basemap's buildings exactly as it does without city tiles.
  *
  * ## ODbL
  *
@@ -51,6 +51,7 @@
  */
 
 import { MEMORY_BUDGET } from './budget.js';
+import { cityManifestKey } from './config.js';
 import { compactCoverageAt, compactCoverageTree, FULL } from './coverageTree.js';
 import { DirectoryMemo } from './pmtiles.js';
 import { serveArchiveTile } from './tiles.js';
@@ -245,7 +246,7 @@ function archiveKeysOf(region) {
 const memory = { key: null, at: 0, value: null, etag: null, loading: null, loadingKey: null };
 
 async function loadManifest(env, ctx) {
-  const key = env.MAP_CITY_MANIFEST;
+  const key = cityManifestKey(env);
   if (memory.key === key && memory.value && Date.now() - memory.at < 60_000) return memory.value;
   if (memory.loading && memory.loadingKey === key) return memory.loading;
   memory.loadingKey = key;
@@ -291,7 +292,7 @@ async function fetchManifest(env, ctx, key, knownEtag) {
 
 /** The manifest as published, for `/map/city/manifest.json`. */
 async function manifestText(env, ctx) {
-  return (await fetchManifest(env, ctx, env.MAP_CITY_MANIFEST, null)).body;
+  return (await fetchManifest(env, ctx, cityManifestKey(env), null)).body;
 }
 
 async function refreshManifest(env, ctx, key) {
@@ -311,7 +312,7 @@ async function refreshManifest(env, ctx, key) {
 
 /** Whether the city tiles are configured on this deployment. */
 function configured(env) {
-  return Boolean(env.MAP_TILES && env.MAP_CITY_MANIFEST);
+  return Boolean(env.MAP_TILES);
 }
 
 /**
