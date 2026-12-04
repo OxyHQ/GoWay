@@ -83,15 +83,16 @@ async function checkClearance(page: Page, width: number, expanded: boolean) {
   const bounds = await map.boundingBox();
   if (!bounds || Math.abs(bounds.width - width) > 1)
     throw new Error(`Map did not resize to ${width}`);
-  if (
-    expanded &&
-    (await page
-      .locator(
-        '[data-testid="map-credit"] a[href="https://www.openstreetmap.org/copyright"][aria-label="© OpenStreetMap"]',
-      )
-      .count()) !== 1
-  ) {
-    throw new Error('Expanded credit lost its OpenStreetMap link');
+  if (expanded) {
+    const link = page.locator(
+      '[data-testid="map-credit"] a[href="https://www.openstreetmap.org/copyright"][aria-label="© OpenStreetMap"]',
+    );
+    // The count below reports a link that never renders.
+    await link
+      .first()
+      .waitFor({ state: 'attached', timeout: 2_000 })
+      .catch(() => {});
+    if ((await link.count()) !== 1) throw new Error('Expanded credit lost its OpenStreetMap link');
   }
   console.log(`ok map ${width}px, credit ${expanded ? 'expanded' : 'folded'}`);
 }
@@ -117,6 +118,17 @@ try {
   });
   await page.goto(served.origin, { waitUntil: 'domcontentloaded', timeout: 60_000 });
   await page.getByTestId('map-scale').waitFor({ timeout: 60_000 });
+  // The credit opens spelled out and folds itself a few seconds after the map
+  // loads (`maps/src/compactCredit.ts`), taking its links with it; on a slow
+  // runner that landed between two reads of a check. Once it has folded, only
+  // the toggle moves it, so every state checked below is one this script set.
+  await page.waitForFunction(
+    () =>
+      document.querySelector('[data-testid="map-credit-toggle"]')?.getAttribute('aria-expanded') ===
+      'false',
+    undefined,
+    { timeout: 30_000 },
+  );
   for (const viewport of [
     { width: 390, height: 844 },
     { width: 844, height: 390 },
