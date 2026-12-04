@@ -3,6 +3,9 @@
  *
  * ## Why this file exists at all
  *
+ * It is mounted by goway.to's Worker (`frontend/worker/index.js`), which hands
+ * it `/map/*`.
+ *
  * `wrangler.toml` used to carry no `main`, and the comment there argued the
  * case well: GoWay's web build is public, so there is nothing for a Worker to
  * gate, and "a script that exists only to forward to `env.ASSETS` is a runtime
@@ -457,14 +460,13 @@ function serveTerrainFromArchive(z, x, y, request, env, ctx) {
  *
  * ## The trap
  *
- * `wrangler.toml` sets `not_found_handling = "single-page-application"`, which
- * means `env.ASSETS.fetch()` answers a path it does not have with **200 and
+ * A host with an SPA fallback answers a path it does not have with **200 and
  * `index.html`**, not with a 404. A naive `if (response.ok) return response`
- * would therefore hand MapLibre the HTML shell of the app labelled as a glyph
+ * would then hand MapLibre the HTML shell of the app labelled as a glyph
  * range, and MapLibre's protobuf reader would fail on it with an error naming
- * neither the font nor the fallback that should have happened. The content
- * type is what distinguishes the two, so that is what is checked. If the SPA
- * fallback is ever changed, re-read this.
+ * neither the font nor the fallback that should have happened. goway.to's
+ * `wrangler.toml` answers a miss with 404 today; the content type is checked
+ * as well so that a change there cannot bring the trap back.
  */
 async function serveGlyphs(url, request, env) {
   const match = GLYPH_PATH.exec(url.pathname);
@@ -525,11 +527,10 @@ function contourService(env, ctx) {
 
 export default {
   /**
-   * Only the prefixes named by `run_worker_first` ever arrive here; every
-   * other request is answered by the asset pipeline without this Worker
-   * running. The `env.ASSETS.fetch` at the bottom is therefore a safety net
-   * for a misconfiguration rather than the normal path, and it is what keeps a
-   * mistake in `run_worker_first` from taking the whole app down.
+   * What arrives here is the `/map/` prefixes named by `run_worker_first`, and
+   * `/map/` paths with no file behind them. The `env.ASSETS.fetch` at the
+   * bottom answers the latter (a 404) and is what keeps a mistake in
+   * `run_worker_first` from taking the static map files down.
    */
   async fetch(request, env, ctx) {
     const url = new URL(request.url);

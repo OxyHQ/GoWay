@@ -188,19 +188,24 @@ touched by any of this.
 ### What the deploy proves before it reports success
 
 `wrangler deploy` exiting 0 means an upload was accepted, not that `goway.to`
-serves this build — and the SPA fallback makes the naive check actively
-misleading, because with `not_found_handling = "single-page-application"` every
-path that misses an asset answers **200 with `index.html`**. A bare status
-check would pass against a deployment containing nothing but a stale shell.
+serves this build. So the final step asserts a size floor plus positive markers:
+`/` is at least 1 KB and carries the React root, the home page's canonical link
+and three or more hashed bundle references; both `_headers` security headers are
+on the live response; **the entry bundle this run just built, addressed by the
+content hash read out of the local `dist/`, comes back as JavaScript** (the one
+assertion that cannot pass against the previous deployment); a route that exists
+only inside the bundle answers with the shell, proving deep links work; an
+unknown address answers 404; and `robots.txt`, `sitemap.xml` and `llms.txt` are
+served as files.
 
-So the final step asserts a size floor plus positive markers: the shell is at
-least 1 KB and carries the React root, the title and three or more hashed
-bundle references; both `_headers` security headers are on the live response;
-**the entry bundle this run just built, addressed by the content hash read out
-of the local `dist/`, comes back as JavaScript rather than `text/html`** (the
-one assertion that cannot pass against the previous deployment or against the
-fallback); and a route that exists only inside the bundle answers with the
-shell, proving deep links work.
+### Web addresses and search engines
+
+The export is one `index.html`. `packages/frontend/worker/` decides what each
+address is: `/` is the shell with the home page's title, description, structured
+data and text written into it (`document.js`); a screen of the app
+(`routes.js`) is the shell, `noindex`; anything else is a 404. A new route in
+`app/` needs its line in `routes.js` (a test fails until it has one). Only `/`
+is in `public/sitemap.xml`.
 
 ## Monorepo
 

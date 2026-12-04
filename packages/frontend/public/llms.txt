@@ -1,0 +1,19 @@
+# GoWay
+
+> GoWay is Oxy's open map and geographic platform, built for web, iOS and Android. It is the map at https://goway.to and the SDKs other apps build on.
+
+Browsing the map, searching places and addresses and getting walking, cycling or driving directions work without signing in. Saving places into private lists uses an Oxy account.
+
+## For developers
+
+- Maps SDK (`@goway.to/maps`): a declarative map for React and React Native
+- GoWay SDK (`@goway.to/sdk`): a typed client for places, search, geocoding, routing, live data and canonical links
+- Map styles and tiles: published styles and the vector tile schema, for any MapLibre renderer
+- HTTP API: the REST API the GoWay SDK wraps
+
+## Links
+
+- [GoWay](https://goway.to/): the map
+- [Developer documentation](https://github.com/OxyHQ/GoWay/tree/main/docs/developers)
+- [Source](https://github.com/OxyHQ/GoWay)
+- [Sitemap](https://goway.to/sitemap.xml)
