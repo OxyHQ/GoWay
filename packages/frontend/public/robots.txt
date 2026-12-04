@@ -1,0 +1,32 @@
+# Signed-in screens are kept out of crawls; every screen but the home page also
+# says `noindex` in its own response.
+
+User-agent: *
+Allow: /
+Disallow: /contribute
+Disallow: /lists
+Disallow: /saved
+
+# Model-training crawlers.
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://goway.to/sitemap.xml

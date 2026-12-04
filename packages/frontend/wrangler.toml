@@ -18,38 +18,16 @@
 # flag.
 name = "goway"
 compatibility_date = "2026-09-09"
-main = "../map-service/src/index.js"
+main = "worker/index.js"
 
-# There IS a `main` now, and the argument that used to be here against one was
-# right and is preserved, because it still governs every path the Worker does
-# not claim: GoWay's web build is public by design (the map, search, place
-# details and routing all work signed out), so there is nothing for a script to
-# gate, and "a script that exists only to forward to `env.ASSETS` is a runtime
-# failure mode bought for nothing".
+# The Worker (`worker/index.js`) does two things a static asset cannot. It
+# serves the map (`/map/*`, handed to `map-service/src/index.js`): the planet is
+# gigabytes and is read out of R2 by byte range, so a tile path is code. And it
+# decides what a web address is: the home page, a screen of the app, or a 404.
 #
-# What changed is that GoWay acquired a path that CANNOT be a static asset.
-# Every map resource now comes from `goway.to` rather than from
-# `tiles.openfreemap.org` — the style documents, the glyph ranges and the
-# sprite are generated here and committed, so they are assets like any other.
-# The TILES are not: the planet is gigabytes, GoWay is deliberately not storing
-# it, and the remaining shape is a proxy with edge caching. A proxy is code.
-#
-# `run_worker_first` below is what keeps the old argument true anyway. It names
-# six map prefixes; every other request is answered by the asset pipeline
-# without this Worker executing a line, so the failure mode the old comment
-# warned about is bought only for `/map/tiles/*`, `/map/fonts/*`,
-# `/map/terrain/*`, `/map/contours/*`, `/map/city/*` and `/map/city-roads/*`,
-# not for the app. The `env.ASSETS.fetch` at the bottom of `map-service/src/index.js` is a safety
-# net for a misconfiguration here, not the normal path.
-#
-# Consequence worth knowing before someone goes looking: the SPA fallback below
-# can answer a *stale hashed asset* URL with `index.html`, which is why Mention
-# and Clarity carry a `map-service/src/index.js` of their own. The exposure here is one
-# already-open tab across a deploy, because Workers Assets serves HTML with
-# `must-revalidate` and every asset URL in a freshly-fetched `index.html` is
-# current. That is still not what this Worker is for, and widening
-# `run_worker_first` to fix it is a separate decision with a much larger blast
-# radius.
+# `run_worker_first` below names the map prefixes and `/`; every other file the
+# export holds is answered by the asset pipeline without this script executing
+# a line.
 #
 # `GET /accounts/{a}/workers/scripts/goway` answers 204 for a Worker in this
 # shape — neither 200 nor 404. Any existence check written against this
@@ -67,10 +45,11 @@ preview_urls = false
 
 # `app.config.js` sets `web.output: 'single'`, so `expo export --platform web`
 # emits ONE `index.html` plus content-hashed assets — a client-routed SPA, not
-# per-route static HTML. Every expo-router route (`/place/<id>`, `/search`, a
-# shared deep link) exists only in the bundle, so any of them arriving as a
-# cold request must be answered with `index.html`. That is what
-# `not_found_handling` does here; without it a shared place link is a 404.
+# per-route static HTML. Every expo-router route (`/place/<id>`, a shared deep
+# link) exists only in the bundle, so a cold request for one must be answered
+# with that shell. `worker/routes.js` is the list of them; anything else is a
+# 404, which is why `not_found_handling` is "none" and not an SPA fallback: a
+# fallback answers every misspelled address 200 with the app.
 #
 # `public/_headers` is carried into `dist/` verbatim by the export — verified
 # on this tree, `dist/_headers` is present after `bun run --cwd
@@ -85,14 +64,17 @@ preview_urls = false
 # step regenerates it.
 [assets]
 directory = "./dist"
-not_found_handling = "single-page-application"
+not_found_handling = "none"
 
 # `binding` is what makes `env.ASSETS` exist. Without it the Worker's fallback
 # path — and the glyph handler's "static first, upstream second" — throw on an
 # undefined property, which is a 500 on every request the Worker touches.
 binding = "ASSETS"
 
-# The Worker runs BEFORE the asset lookup for these prefixes only.
+# The Worker runs BEFORE the asset lookup for these paths only.
+#
+# `/` HAS an asset (`index.html`): the Worker runs first to write the home
+# page's head and words into it (`worker/document.js`).
 #
 # `/map/tiles/*` has no asset to find; the Worker is the only thing that can
 # answer it. `/map/fonts/*` DOES have assets — the Inter ranges GoWay
@@ -102,14 +84,8 @@ binding = "ASSETS"
 # `name:latin`). It asks `env.ASSETS` first and only proxies on a miss, so the
 # committed ranges are still served by the asset pipeline.
 #
-# Detecting that miss is subtler than it looks, and `map-service/src/index.js` says so
-# at length: with `not_found_handling = "single-page-application"`,
-# `env.ASSETS.fetch()` answers a path it does not have with 200 and
-# `index.html`, not with a 404. Anything here that changes the fallback must be
-# read together with that function.
-#
-# Everything else — the app shell, the JS chunks, the style documents, the
-# sprite — is untouched by the Worker and keeps being served exactly as before.
+# Everything else — the JS chunks, the style documents, the sprite — is served
+# without the Worker when the file exists; a miss reaches it and is a 404.
 #
 # `/map/terrain/*` is the relief prototype's elevation tiles
 # (`docs/MAP_TERRAIN_GLOBE.md`): no asset, like the vector tiles. Nothing
@@ -118,8 +94,7 @@ binding = "ASSETS"
 #
 # `/map/city/*` and `/map/city-roads/*` are GoWay's 3D city tiles and their
 # road graph (`map-service/src/city.js`, `docs/MAP_CITY_PLANET.md`): no asset either.
-# Listed so that the SPA fallback never answers a tile path with
-# `index.html` (a 200 the client would try to decode). The manifest key is the
+# The manifest key is the
 # `MAP_CITY_MANIFEST` constant in `map-service/src/config.js`; without the
 # `MAP_TILES` bucket binding below the Worker answers every one of them 404
 # and the coverage document covers nothing.
@@ -129,6 +104,7 @@ binding = "ASSETS"
 # receipts. No asset either; with `MAP_SATELLITE_MANIFEST` unset (see the end
 # of this file) every tile is 404 and the coverage document lists no sets.
 run_worker_first = [
+  "/",
   "/map/tiles/*",
   "/map/fonts/*",
   "/map/terrain/*",

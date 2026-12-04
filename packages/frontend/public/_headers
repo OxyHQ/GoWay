@@ -150,6 +150,10 @@
 # origin in `connect-src` and `img-src`, and `blob:` in `worker-src` (the splat
 # decoder runs in a blob worker). See docs/STREET3D_VIEWER.md.
 
+# The asset default for `.txt` names no charset.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+
 # Every response. See the note at the top of this file — these two are the
 # headers Pages used to add for free and Workers does not.
 #
@@ -158,10 +162,10 @@
 # route — `app/frame.tsx`) is framable with no rule, which is what an embed
 # route needs. Adding a global `frame-ancestors 'none'` and then carving
 # `/frame` back out was considered and rejected: `/frame` and `/` are the SAME
-# document under `not_found_handling = "single-page-application"`, so an
-# exception for one path is an exception for the whole SPA the moment the
-# router moves, and the carve-out would rest on Cloudflare's rule-precedence
-# semantics for a repeated header, which nothing in this repository can test.
+# bundle (`worker/index.js` serves the one shell for both), so an exception for
+# one path is an exception for the whole SPA the moment the router moves, and
+# the carve-out would rest on Cloudflare's rule-precedence semantics for a
+# repeated header, which nothing in this repository can test.
 # The honest position is the one recorded in `app/frame.tsx`: the embed renders
 # no sign-in affordance and nothing an embedder can aim a user's click at.
 /*

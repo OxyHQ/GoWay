@@ -24,3 +24,4 @@ bun run --cwd packages/frontend check:map-clearance
 - A map layer's budgets come from the `QualityProfile` (`lib/map/quality/profile.ts`) and it animates only through the map's animation clock; a new cost is a profile knob, never a budget of its own. Note: `docs/MAP_PERFORMANCE.md`.
 - The map's eye never enters a building or the ground: every camera change goes through `engine/camera/clearance.ts` (eye raised, centre and bearing kept); never a second camera rule. Note: `docs/MAP_CAMERA_CLEARANCE.md`.
 - A place photo is re-encoded on the device before upload (`features/explore/placePhoto.ts`), so its EXIF location is never published.
+- A new route in `app/` also goes in `worker/routes.js`, or goway.to answers it 404.
