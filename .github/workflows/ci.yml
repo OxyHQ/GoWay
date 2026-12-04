@@ -1105,20 +1105,26 @@ jobs:
   # `contents: read` only: deploy-frontend.yml talks to Cloudflare with an API
   # token from `secrets`, not to AWS over OIDC, so it needs no `id-token`.
   #
-  # The `if` asks what each job in `needs` did, and does NOT rely on the
-  # implicit `success()`. That one also looks at every ancestor, and a push to
-  # main always has skipped ones (the Seldon race, the hosted twins and the
-  # rescues), so it skipped every deploy. `needs.*.result` covers whatever
-  # `needs` lists: a job added there cannot be forgotten here. `!cancelled()`
-  # is what switches the implicit check off.
+  # The `if` names each job in `needs`, and does NOT rely on the implicit
+  # `success()` (`!cancelled()` switches it off). That one also looks at every
+  # ancestor, and a push to main always has skipped ones (the Seldon race, the
+  # hosted twins and the rescues), so it skipped every deploy. `needs.*.result`
+  # is no way out: in a job's `if` it holds the skipped ancestors too (measured,
+  # run 47297480733), though a step's `toJSON(needs)` shows direct jobs only.
+  # A job added to `needs` needs its line here, or its failure would not stop
+  # the deploy; `frontend/scripts/__tests__/deployGate.test.js` holds the two.
   deploy-frontend:
     name: Deploy frontend
     needs: [quality, gates, webexport, devconsole, city3d, lockfile, test]
     if: >-
       ${{ !cancelled()
-      && !contains(needs.*.result, 'failure')
-      && !contains(needs.*.result, 'cancelled')
-      && !contains(needs.*.result, 'skipped')
+      && needs.quality.result == 'success'
+      && needs.gates.result == 'success'
+      && needs.webexport.result == 'success'
+      && needs.devconsole.result == 'success'
+      && needs.city3d.result == 'success'
+      && needs.lockfile.result == 'success'
+      && needs.test.result == 'success'
       && vars.OXY_1519_ROLLOUT_HOLD != 'true'
       && github.event_name == 'push' && github.ref == 'refs/heads/main' }}
     permissions:
