@@ -77,11 +77,18 @@ const escapeHtml = (value) =>
 /**
  * The share image and its Twitter card are in `public/index.html`, on every
  * page; these are the rest of the home page's head.
+ *
+ * The `seo-prerender-hide` style prevents the prerendered SEO markup from
+ * flashing on the screen when a JS-enabled browser boots the app: the style
+ * hides `#static-page` by default, and the `<noscript>` inside it makes it
+ * visible again for crawlers that parse the static HTML without executing JS.
  */
 function homeHead() {
   const title = escapeHtml(HOME_TITLE);
   const description = escapeHtml(HOME_DESCRIPTION);
   return [
+    '<style id="seo-prerender-hide">#static-page{display:none!important}</style>',
+    '<noscript><style>#static-page{display:flex!important}</style></noscript>',
     `<meta name="description" content="${description}">`,
     `<link rel="canonical" href="${HOME_URL}">`,
     '<meta property="og:site_name" content="GoWay">',

@@ -72,6 +72,21 @@ describe('the home page', () => {
     }
   });
 
+  test('hides the prerender with a head style so the app never flashes', async () => {
+    const html = await (await get('/')).text();
+    // The hide style is in <head> before <body>.
+    const bodyStart = html.indexOf('<body');
+    const head = html.slice(0, bodyStart);
+    expect(head).toContain('id="seo-prerender-hide"');
+    expect(head).toContain('#static-page{display:none!important}');
+    // The noscript override keeps the prerender visible without JS.
+    expect(html).toContain(
+      '<noscript><style>#static-page{display:flex!important}</style></noscript>',
+    );
+    // The style tag appears before <body>.
+    expect(html.indexOf('seo-prerender-hide')).toBeLessThan(bodyStart);
+  });
+
   test('is readable without the app', async () => {
     const html = await (await get('/')).text();
     const main = /<main id="static-page">([\s\S]*?)<\/main>/.exec(html)?.[1] ?? '';
