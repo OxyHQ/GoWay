@@ -201,6 +201,10 @@ describe('crawler files', () => {
   test('robots keeps training crawlers and signed-in screens out', () => {
     const robots = read('public/robots.txt');
     expect(robots).toContain('Sitemap: https://goway.to/sitemap.xml');
+    expect(robots.match(/^User-agent: \*$/gm)).toHaveLength(1);
+    expect(robots).toContain(
+      'User-agent: *\nContent-Signal: search=yes,ai-train=no,use=reference\nAllow: /\n',
+    );
     for (const path of ['/contribute', '/lists', '/saved']) {
       expect(robots).toContain(`Disallow: ${path}\n`);
     }
@@ -208,13 +212,18 @@ describe('crawler files', () => {
       'GPTBot',
       'ClaudeBot',
       'CCBot',
-      'Google-Extended',
       'Applebot-Extended',
       'Bytespider',
       'meta-externalagent',
     ]) {
       expect(robots).toContain(`User-agent: ${agent}\nDisallow: /\n`);
     }
+  });
+
+  test('robots lets Google-Extended in', () => {
+    const robots = read('public/robots.txt');
+    expect(robots.match(/^User-agent: Google-Extended$/gm)).toHaveLength(1);
+    expect(robots).toContain('User-agent: Google-Extended\nAllow: /\n');
   });
 
   test('wrangler.toml answers a miss with 404 and runs the Worker for /', () => {
