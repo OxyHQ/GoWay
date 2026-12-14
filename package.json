@@ -70,7 +70,7 @@
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
     "check:assets": "bun run --cwd packages/frontend map:style:check && bun run --cwd packages/frontend map:thumbs:check && bun run --cwd packages/frontend map:glyphs:check && bun run --cwd packages/frontend map:sprite:check && bun run --cwd packages/frontend brand:check && bun run --cwd packages/frontend landmarks:check && bun run --cwd packages/frontend check:worker-wire",
-    "check:images": "python3 -m unittest discover -s .github/scripts -p test_deploy_backend.py && python3 -B -m unittest discover -s .github/scripts -p test_reviewed_image.py && python3 -B .github/scripts/reviewed-image.py check"
+    "check:images": "python3 -B -m unittest discover -s .github/scripts -p test_deploy_backend.py && python3 -B -m unittest discover -s .github/scripts -p test_reviewed_image.py && python3 -B .github/scripts/reviewed-image.py check"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
