@@ -74,7 +74,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.11",
-    "@oxy.so/doctor": "1.10.1",
+    "@oxy.so/doctor": "1.11.0",
     "typescript": "^5.9.3"
   },
   "overrides": {
