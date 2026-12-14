@@ -1078,10 +1078,22 @@ jobs:
     # and the job arms itself with no workflow edit. `vars` is used rather than
     # `secrets` deliberately: the `secrets` context is not available in a
     # job-level `if`, and this is configuration, not a credential.
+    #
+    # Each job in `needs` is named for the reason given on `deploy-frontend`
+    # below: the implicit `success()` also sees the skipped ancestors.
     if: >-
-      ${{ vars.OXY_1519_ROLLOUT_HOLD != 'true' && (github.event_name == 'push'
-      && github.ref == 'refs/heads/main'
-      && vars.AWS_DEPLOY_ENABLED == 'true') }}
+      ${{ !cancelled()
+      && needs.quality.result == 'success'
+      && needs.gates.result == 'success'
+      && needs.webexport.result == 'success'
+      && needs.devconsole.result == 'success'
+      && needs.city3d.result == 'success'
+      && needs.worker.result == 'success'
+      && needs.lockfile.result == 'success'
+      && needs.test.result == 'success'
+      && vars.OXY_1519_ROLLOUT_HOLD != 'true'
+      && github.event_name == 'push' && github.ref == 'refs/heads/main'
+      && vars.AWS_DEPLOY_ENABLED == 'true' }}
     # A called workflow cannot ELEVATE permissions beyond what the caller grants,
     # and the workflow-level grant above is `contents: read`. deploy-aws.yml
     # declares `id-token: write` for the AWS OIDC exchange, so without this job
