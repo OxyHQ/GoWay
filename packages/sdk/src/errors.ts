@@ -11,12 +11,7 @@ import type { ApiErrorCode, PlaceId } from './contract';
  * status carried no GoWay error body.
  */
 export type GoWayErrorCode =
-  | ApiErrorCode
-  | 'network_error'
-  | 'timeout'
-  | 'aborted'
-  | 'malformed_response'
-  | 'http_error';
+  ApiErrorCode | 'network_error' | 'timeout' | 'aborted' | 'malformed_response' | 'http_error';
 
 /** Options every error constructor accepts. All optional; each class has defaults. */
 export interface GoWayErrorOptions {

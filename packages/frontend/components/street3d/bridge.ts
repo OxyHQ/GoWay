@@ -14,8 +14,7 @@ const PHASES: readonly SceneViewerPhase[] = ['loading', 'preview', 'full', 'erro
 const ID_PATTERN = /^[A-Za-z0-9_:.-]{1,128}$/;
 
 export type BridgeMessage =
-  | { type: 'place'; placeId: string }
-  | { type: 'phase'; phase: SceneViewerPhase };
+  { type: 'place'; placeId: string } | { type: 'phase'; phase: SceneViewerPhase };
 
 export function encodeBridgeMessage(message: BridgeMessage): string {
   return JSON.stringify({ source: BRIDGE_SOURCE, ...message });
