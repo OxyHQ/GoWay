@@ -28,12 +28,19 @@
  * Dockerfile — rather than grepped for a string, so a commented-out COPY does
  * not satisfy it.
  *
- * It also checks that every `FROM oven/bun:<version>…` stage runs the bun that
+ * It also checks every `FROM oven/bun:<version>…` stage against the bun that
  * the root `packageManager` pins. CI's setup-bun reads that pin
  * (`bun-version-file: package.json`), but the image tag is a literal, so a bump
  * that misses it builds the image with a different bun from the one that wrote
  * bun.lock. The frozen install then either fails in the image build or, worse,
  * passes on a bun nobody tested.
+ *
+ * The image keeps its own digest-pinned tag, though: moving it is a deploy
+ * change (a new digest and a re-review in reviewed-images.json), not part of a
+ * pin bump (OxyHQ/oxy docs/engineering/standards.md, "One Bun"). So a stage may
+ * trail `packageManager` by patch releases, on the same major.minor line and
+ * never newer, so its frozen install still reads a lockfile its own bun line
+ * wrote; and every stage names the same bun.
  */
 
 import { readFileSync } from 'node:fs';
@@ -92,15 +99,35 @@ if (bunStages.length === 0) {
   );
   process.exit(1);
 }
-const wrongBun = bunStages.filter((tag) => tag.split('-')[0] !== pinnedBun);
+const [pinMajor, pinMinor, pinPatch] = pinnedBun.split('.').map(Number);
+const wrongBun = bunStages.filter((tag) => {
+  const version = /^(\d+)\.(\d+)\.(\d+)$/.exec(tag.split('-')[0]);
+  if (!version) return true;
+  const [major, minor, patch] = version.slice(1).map(Number);
+  return major !== pinMajor || minor !== pinMinor || patch > pinPatch;
+});
 if (wrongBun.length > 0) {
   for (const tag of wrongBun) {
     console.error(
       `::error::${DOCKERFILE} builds on oven/bun:${tag}, but package.json pins bun@${pinnedBun}. ` +
-        'The image must run the bun that wrote bun.lock and that CI tests with.',
+        `The image must run an exact bun on the ${pinMajor}.${pinMinor} line, no newer than the bun that wrote bun.lock and that CI tests with.`,
     );
   }
   process.exit(1);
+}
+const imageBuns = new Set(bunStages.map((tag) => tag.split('-')[0]));
+if (imageBuns.size > 1) {
+  console.error(
+    `::error::${DOCKERFILE} builds on more than one bun (${[...imageBuns].join(', ')}); every stage must run the same one.`,
+  );
+  process.exit(1);
+}
+const [imageBun] = imageBuns;
+if (imageBun !== pinnedBun) {
+  console.warn(
+    `::warning::${DOCKERFILE} runs bun ${imageBun} while package.json pins bun@${pinnedBun}: ` +
+      'the image keeps its own digest-pinned bun until a deploy change moves it.',
+  );
 }
 
 const missing = workspaces.filter((ws) => !copied.has(`${ws}/package.json`));
@@ -118,5 +145,5 @@ if (missing.length > 0) {
 console.log(
   `Dockerfile workspace coverage is sound: all ${workspaces.length} workspace member(s) ` +
     `(${workspaces.join(', ')}) have their manifest copied before the frozen install; ` +
-    `all ${bunStages.length} oven/bun stage(s) run the pinned bun ${pinnedBun}.`,
+    `all ${bunStages.length} oven/bun stage(s) run bun ${imageBun} (package.json pins ${pinnedBun}).`,
 );

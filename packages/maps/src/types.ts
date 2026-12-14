@@ -263,8 +263,7 @@ export interface MapViewProps {
 
 /** The camera a map opens at: a point and zoom, or a box to frame. */
 export type MapInitialViewState =
-  | MapViewport
-  | { bounds: GeoBoundingBox; padding?: MapPadding; maxZoom?: number };
+  MapViewport | { bounds: GeoBoundingBox; padding?: MapPadding; maxZoom?: number };
 
 /**
  * Where the camera should be, as a VALUE: applied whenever its numbers change
