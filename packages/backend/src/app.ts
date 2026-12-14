@@ -7,7 +7,7 @@
  * then listen" stays visible in exactly one place.
  *
  * Middleware order below is load-bearing:
- *   activity → security headers → CORS → body parser → health → API router → unknownRoute → errorHandler
+ *   activity → security headers → CORS → body parser → health, robots.txt → API router → unknownRoute → errorHandler
  * The Oxy ecosystem activity observer comes FIRST so every response is counted,
  * including the ones CORS, the rate limiter or the 404 handler answer.
  * CORS before the body parser so a rejected cross-origin preflight never gets a
@@ -53,6 +53,7 @@ import { createSavedListsRouter } from './routes/savedLists';
 import { createRoutesRouter } from './routes/directions';
 import { createCamerasRouter } from './routes/cameras';
 import { createRoadRulesRouter } from './routes/roadRules';
+import { robotsRouter } from './routes/robots';
 import { createSearchRouter } from './routes/search';
 import { createStreet3dRouter } from './routes/street3d';
 import { createConfiguredObjectStore } from './storage';
@@ -119,6 +120,7 @@ export function createApp(options: CreateAppOptions = {}): Express {
   app.use(express.json({ limit: JSON_BODY_LIMIT }));
 
   app.use(healthRouter);
+  app.use(robotsRouter);
 
   /**
    * The GoWay API.
