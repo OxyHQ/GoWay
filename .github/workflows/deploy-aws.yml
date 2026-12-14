@@ -17,7 +17,7 @@
 #
 # The bun version comes from package.json's `packageManager`
 # (`bun-version-file`), and check:dockerfile holds the Dockerfile's literal
-# `FROM oven/bun:<ver>` to that same pin.
+# `FROM oven/bun:<ver>` to that pin's major.minor line, no newer than it.
 name: Deploy to AWS
 
 on:

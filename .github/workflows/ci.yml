@@ -195,8 +195,10 @@ jobs:
           # NOT a literal version. `packageManager: "bun@x.y.z"` in package.json
           # is the one pin: check-lockfile-sync.mjs reads it, and
           # check-dockerfile-workspaces.mjs fails when the Dockerfile's literal
-          # `FROM oven/bun:<ver>` disagrees with it, so CI, the image and the
-          # lockfile gate cannot disagree about which bun wrote bun.lock.
+          # `FROM oven/bun:<ver>` is off its major.minor line or newer than it
+          # (the image keeps its own digest-pinned patch until a deploy change
+          # moves it), so CI, the image and the lockfile gate cannot disagree
+          # about which bun line wrote bun.lock.
           bun-version-file: package.json
       # Expo SDK 58's CLI supports Node 22.13+ / 24.3+ only; pin a supported
       # major instead of trusting the runner image's default Node.
