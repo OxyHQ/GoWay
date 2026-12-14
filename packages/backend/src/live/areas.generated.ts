@@ -2,80 +2,80 @@
 // Refreshed weekly by .github/workflows/live-areas.yml, which opens a pull request on a change.
 //
 // Each feed, the day what it was derived from last changed, and its fingerprint:
-//   renfe-cercanias                2026-11-02  sha256:621d91302f5d0350
+//   renfe-cercanias                2026-12-14  sha256:4ac8b22efc263ec5
 //   fgc-geotren                    2026-10-13  sha256:9295a9b24aacc033
 //   mta-bus                        2026-11-02  sha256:317659ed3ae53a2c
 //   mta-lirr                       2026-10-13  sha256:1ff28555db6bedac
 //   mta-mnr                        2026-10-13  sha256:e947dac7b5d97a97
 //   mta-subway                     2026-10-13  sha256:ffa336dfbc46064c
-//   amb-bus                        2026-11-02  sha256:e6340198108c3336
-//   emt-fuenlabrada                2026-10-13  sha256:322bf103b9ed28d8
-//   nyc-bikeshare                  2026-11-02  sha256:617697df57ed9702
-//   helsinki-hsl                   2026-11-02  sha256:96bd252514ab3b8e
-//   netherlands-ovapi              2026-11-02  sha256:24dfc7cf8a7f85c4
-//   norway-entur                   2026-11-02  sha256:88e44c0192316e5c
-//   oslo-bysykkel                  2026-10-13  sha256:69135d164ac3fa4b
-//   bergen-bysykkel                2026-10-13  sha256:3396a0da1c862a64
-//   trondheim-bysykkel             2026-11-02  sha256:30fff6b9288af19f
-//   cabi-bikeshare                 2026-11-02  sha256:e945ea9897683b93
-//   divvy-bikeshare                2026-11-02  sha256:a181f911c51ff660
-//   baywheels-bikeshare            2026-11-02  sha256:f7a1c3f6da3be353
-//   bluebikes-bikeshare            2026-11-02  sha256:3918e8b9caefab4d
-//   valenbisi                      2026-11-02  sha256:ee60e319489cad21
-//   dublinbikes                    2026-10-13  sha256:92e344a0fc8335ae
+//   amb-bus                        2026-12-14  sha256:3f21ed4bb09c8e04
+//   emt-fuenlabrada                2026-12-14  sha256:444f7d917707f021
+//   nyc-bikeshare                  2026-12-14  sha256:379a3cd297807c18
+//   helsinki-hsl                   2026-12-14  sha256:15fc6d4cf8105371
+//   netherlands-ovapi              2026-12-14  sha256:515705ba108af91b
+//   norway-entur                   2026-12-14  sha256:68b5b1573a6f9483
+//   oslo-bysykkel                  2026-12-14  sha256:00b48fa0f17934da
+//   bergen-bysykkel                2026-12-14  sha256:26771af84f9cfc78
+//   trondheim-bysykkel             2026-12-14  sha256:36cbc2683642b69a
+//   cabi-bikeshare                 2026-12-14  sha256:b8e38362b2d13ba6
+//   divvy-bikeshare                2026-12-14  sha256:914c87dbeeb1efcd
+//   baywheels-bikeshare            2026-12-14  sha256:3c547f4da1b7c272
+//   bluebikes-bikeshare            2026-12-14  sha256:533b9467279f4b05
+//   valenbisi                      2026-12-14  sha256:955e9485e2353873
+//   dublinbikes                    2026-12-14  sha256:788434a5371cdb50
 //   villo                          2026-11-02  sha256:7ecbb376a5947d51
-//   velov                          2026-11-02  sha256:b4e6927d4a5a655b
-//   naolib-velo                    2026-11-02  sha256:da59c248abdb7b09
-//   velotoulouse                   2026-11-02  sha256:ee4573be0af69642
-//   veloh                          2026-11-02  sha256:4dcab9e5e22335e8
+//   velov                          2026-12-14  sha256:1a329546bf0b8a61
+//   naolib-velo                    2026-12-14  sha256:4e7952ec95cfd937
+//   velotoulouse                   2026-12-14  sha256:1f02fc22c4f24575
+//   veloh                          2026-12-14  sha256:4262edc765c8a629
 //   cyclocity-vilnius              2026-10-13  sha256:2ef2a4fd8b26da2f
 //   lille-vlille                   2026-10-13  sha256:c435fdca2e660607
-//   tampere-nysse                  2026-11-02  sha256:ca23e881a22186d1
-//   lehavre-lia                    2026-11-02  sha256:fd2310eaa55da8f3
-//   prague-pid                     2026-11-02  sha256:dc7c81ca30552c8c
+//   tampere-nysse                  2026-12-14  sha256:d1cb6a7b8d31b5db
+//   lehavre-lia                    2026-12-14  sha256:a9e5a52608742ae7
+//   prague-pid                     2026-12-14  sha256:901f6f27748eb4cb
 //   bilbao-metro                   2026-10-13  sha256:dbfd55ebf61c3df2
-//   bordeaux-tbm                   2026-11-02  sha256:2bcf8ae42ddc336e
-//   montpellier-tam                2026-10-13  sha256:d776f805f90fd8d1
-//   nice-lignes-azur               2026-11-02  sha256:6bf8c66feba11507
-//   ireland-nta                    2026-11-02  sha256:41e968bfd22c2548
-//   toronto-ttc                    2026-10-13  sha256:aca6ea14b0d48d3b
-//   calgary-transit                2026-11-02  sha256:06ae2cc06acb731a
-//   edmonton-ets                   2026-11-02  sha256:b053b1bbdc06431a
-//   halifax-transit                2026-10-13  sha256:7953a826e90a0870
+//   bordeaux-tbm                   2026-12-14  sha256:6f2461d510c0bb04
+//   montpellier-tam                2026-12-14  sha256:7257a8921369d58b
+//   nice-lignes-azur               2026-12-14  sha256:02199c49a455ff4f
+//   ireland-nta                    2026-12-14  sha256:a389cb70c269cd5e
+//   toronto-ttc                    2026-12-14  sha256:ec0783100397d39f
+//   calgary-transit                2026-12-14  sha256:78bf7d11beb552a3
+//   edmonton-ets                   2026-12-14  sha256:34ae3b89d3e65d4d
+//   halifax-transit                2026-12-14  sha256:cc2821185b1087dd
 //   york-yrt                       2026-11-02  sha256:58c7bbadbc342c23
-//   mississauga-miway              2026-10-13  sha256:d6c27a1bf776a4ad
-//   durham-drt                     2026-11-02  sha256:65208e7dec36f372
+//   mississauga-miway              2026-12-14  sha256:d3c4aae58bf4e7d3
+//   durham-drt                     2026-12-14  sha256:c1cc3121339b628c
 //   hamilton-hsr                   2026-11-02  sha256:094d8ff8488c7397
-//   boston-mbta                    2026-11-02  sha256:738fd1adb1647c51
-//   seattle-king-county            2026-11-02  sha256:cb5f18bf0c1d709d
-//   austin-capmetro                2026-10-13  sha256:cafd69cda802f92b
-//   vancouver-translink            2026-11-02  sha256:78556fa2183aff62
-//   montreal-stm                   2026-11-02  sha256:d620eedf32819f82
+//   boston-mbta                    2026-12-14  sha256:87da990c7b5bdac9
+//   seattle-king-county            2026-12-14  sha256:b4a6ade0b81e12b8
+//   austin-capmetro                2026-12-14  sha256:d7dd8ac707d7ac51
+//   vancouver-translink            2026-12-14  sha256:aa56e11b72ad919a
+//   montreal-stm                   2026-12-14  sha256:4a680356f254ee26
 //   chicago-metra                  2026-10-13  sha256:863b88795288a0de
-//   portland-trimet                2026-11-02  sha256:762c9e70e7da4324
-//   toronto-bikeshare              2026-11-02  sha256:1cb093bf6c721849
+//   portland-trimet                2026-12-14  sha256:c866285b356b005e
+//   toronto-bikeshare              2026-12-14  sha256:7cb4ee2d3ba7b48e
 //   rio-bus                        2026-10-13  sha256:27665f568d6ebb2c
 //   rio-brt                        2026-10-13  sha256:27665f568d6ebb2c
-//   brisbane-translink             2026-11-02  sha256:5883eae5e4ced21d
-//   adelaide-metro                 2026-11-02  sha256:89c8deb1adb7b73b
-//   auckland-at                    2026-11-02  sha256:3299b6ee544cc32d
-//   wellington-metlink             2026-10-13  sha256:24bb421bc136c32c
-//   japan-toei-bus                 2026-10-13  sha256:6b442c3038dd5bfc
+//   brisbane-translink             2026-12-14  sha256:d00fb3b7097a80b8
+//   adelaide-metro                 2026-12-14  sha256:b3d1d7ea0d2159a8
+//   auckland-at                    2026-12-14  sha256:d58591cb109973da
+//   wellington-metlink             2026-12-14  sha256:1ba92e6a02f6d394
+//   japan-toei-bus                 2026-12-14  sha256:4db55ec27599d989
 //   japan-toei-train               2026-10-13  sha256:ad896388bdf400b7
-//   japan-sendai-bus               2026-11-02  sha256:b3ab48c53f9e9955
-//   japan-aomori-bus               2026-10-13  sha256:8cb12cb27d29224a
+//   japan-sendai-bus               2026-12-14  sha256:083fd80a6cd4918a
+//   japan-aomori-bus               2026-12-14  sha256:39f373957bda548b
 //   japan-gunma-bus                2026-11-02  sha256:bfada015e4d216ab
 //   japan-gunmachuo-bus            2026-10-13  sha256:ec9857a0bc2e3622
 //   japan-joshin-hire              2026-10-13  sha256:deb7ac59f5cb4268
 //   japan-joshin-kanko-bus         2026-10-13  sha256:bc6ee7e81a841c07
-//   japan-kanetsu-bus              2026-10-13  sha256:2a36f8a33e7aa5c4
+//   japan-kanetsu-bus              2026-12-14  sha256:bfc8ce77f77805d3
 //   japan-nagai-bus                2026-10-13  sha256:4d6000e32cc2402a
 //   japan-nippon-chuo-bus          2026-10-13  sha256:6e50c5cdfad8e66b
-//   japan-takasaki-bus             2026-10-13  sha256:c14b275c0eaa7a38
-//   japan-keifuku-bus              2026-10-13  sha256:d39cb6bcfba170f3
+//   japan-takasaki-bus             2026-12-14  sha256:b1041fa5e65f109c
+//   japan-keifuku-bus              2026-12-14  sha256:d7ca918adadbf3df
 //   japan-keisei-transit-bus       2026-10-13  sha256:177fc07de9904477
 //   japan-kiyose-bus               2026-10-13  sha256:8aa60e7bbbc87aa3
-//   japan-suginami-slow-mobility   2026-10-13  sha256:8a6dbe22f7980644
+//   japan-suginami-slow-mobility   2026-12-14  sha256:7c9ba4c71e17d933
 //   japan-kochi-seinan-bus         2026-10-13  sha256:0aef911ace68e769
 //   japan-tosa-bus                 2026-10-13  sha256:84b0048b30b93ae8
 //   japan-tosaden-bus              2026-10-13  sha256:0b80d534be5094c5
@@ -84,8 +84,8 @@ import type { DerivedSource } from './areas';
 
 export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
   "renfe-cercanias": {
-    "readOn": "2026-11-02",
-    "sha256": "621d91302f5d0350bbcd395e22f664271a515e845982270da96998a5265ca2de",
+    "readOn": "2026-12-14",
+    "sha256": "4ac8b22efc263ec54b30b4cf1d38ba56ec42df8a5dacb8d189a6a028729a6353",
     "modes": [
       "bus",
       "rail"
@@ -515,8 +515,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "amb-bus": {
-    "readOn": "2026-11-02",
-    "sha256": "e6340198108c33365529cf6cb5e454078919751200a3e5c6db09a94435e1810c",
+    "readOn": "2026-12-14",
+    "sha256": "3f21ed4bb09c8e04396067b4c79896e890a01b2a2c1d954c0c7d672f9ef39a65",
     "modes": [
       "bus"
     ],
@@ -536,8 +536,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "emt-fuenlabrada": {
-    "readOn": "2026-10-13",
-    "sha256": "322bf103b9ed28d878240c9fe81d81cb36c1186b26972faf69b5ce599e35f532",
+    "readOn": "2026-12-14",
+    "sha256": "444f7d917707f02106daffe0d38a7f51955cff897b7aad9d693c6b1dd04fb824",
     "modes": [
       "bus"
     ],
@@ -557,8 +557,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "nyc-bikeshare": {
-    "readOn": "2026-11-02",
-    "sha256": "617697df57ed9702565551610beba176695e2aa95abde62adcbc396393370031",
+    "readOn": "2026-12-14",
+    "sha256": "379a3cd297807c18b789df7019b5c777be581cfc1cd0e410e4839500108b0255",
     "modes": [],
     "outer": {
       "west": -74.15,
@@ -576,8 +576,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "helsinki-hsl": {
-    "readOn": "2026-11-02",
-    "sha256": "96bd252514ab3b8e72e0c5dd21001c0f55dbc777566be39c5cc9d353b34f6140",
+    "readOn": "2026-12-14",
+    "sha256": "15fc6d4cf810537147d4cd76e39ca06bddb1c71cdc8949b7052f7329a5c29c07",
     "modes": [
       "bus",
       "ferry",
@@ -613,8 +613,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "netherlands-ovapi": {
-    "readOn": "2026-11-02",
-    "sha256": "24dfc7cf8a7f85c4b4c36df4feb4d9d4a4f3941ce07953bf203365e447bc3189",
+    "readOn": "2026-12-14",
+    "sha256": "515705ba108af91b3d25a67af57347edc97e5b3d571b31005fcea34b97fdc8d1",
     "modes": [
       "bus",
       "ferry",
@@ -684,16 +684,16 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
         "north": 49.05
       },
       {
-        "west": 3.02,
-        "south": 50.95,
-        "east": 7.86,
-        "north": 52.05
-      },
-      {
         "west": 3.03,
         "south": 50.57,
         "east": 7.25,
         "north": 51.05
+      },
+      {
+        "west": 3.16,
+        "south": 50.95,
+        "east": 7.86,
+        "north": 52.05
       },
       {
         "west": 3.43,
@@ -786,16 +786,16 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
         "north": 50.93
       },
       {
+        "west": 8,
+        "south": 47,
+        "east": 8.6,
+        "north": 47.53
+      },
+      {
         "west": 8.14,
         "south": 48.57,
         "east": 9.89,
         "north": 49.04
-      },
-      {
-        "west": 8.16,
-        "south": 47.33,
-        "east": 8.59,
-        "north": 47.53
       },
       {
         "west": 8.17,
@@ -805,15 +805,21 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
       },
       {
         "west": 8.25,
-        "south": 46.07,
-        "east": 8.35,
-        "north": 46.17
+        "south": 45.96,
+        "east": 9.08,
+        "north": 46.25
       },
       {
         "west": 8.42,
         "south": 49.43,
         "east": 8.52,
         "north": 49.53
+      },
+      {
+        "west": 8.54,
+        "south": 46.62,
+        "east": 8.64,
+        "north": 46.72
       },
       {
         "west": 8.56,
@@ -1082,8 +1088,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "norway-entur": {
-    "readOn": "2026-11-02",
-    "sha256": "88e44c0192316e5cf0380671a5bf098c3975108bf7d7ad2716a9e315403dce50",
+    "readOn": "2026-12-14",
+    "sha256": "68b5b1573a6f94837925cb86a7762d560b8ee849d6b1ffc473cfbe0accb1b11d",
     "modes": [
       "bus",
       "cable",
@@ -1202,16 +1208,10 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
         "north": 57.65
       },
       {
-        "west": 9.93,
-        "south": 54.03,
-        "east": 10.03,
-        "north": 54.13
-      },
-      {
         "west": 9.96,
         "south": 53.5,
-        "east": 10.06,
-        "north": 53.6
+        "east": 10.72,
+        "north": 53.92
       },
       {
         "west": 10.34,
@@ -1318,14 +1318,14 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
       {
         "west": 13.08,
         "south": 67.95,
-        "east": 18.88,
+        "east": 17.76,
         "north": 68.55
       },
       {
         "west": 13.23,
         "south": 52.43,
-        "east": 13.44,
-        "north": 52.6
+        "east": 13.42,
+        "north": 52.57
       },
       {
         "west": 13.67,
@@ -1338,12 +1338,6 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
         "south": 66.95,
         "east": 16.14,
         "north": 67.55
-      },
-      {
-        "west": 13.68,
-        "south": 50.99,
-        "east": 13.78,
-        "north": 51.09
       },
       {
         "west": 13.71,
@@ -1384,7 +1378,7 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
       {
         "west": 14.67,
         "south": 67.45,
-        "east": 16.27,
+        "east": 16.57,
         "north": 68.05
       },
       {
@@ -1442,12 +1436,6 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
         "north": 57.94
       },
       {
-        "west": 16.98,
-        "south": 60.63,
-        "east": 17.2,
-        "north": 61.77
-      },
-      {
         "west": 17.39,
         "south": 69.45,
         "east": 22.2,
@@ -1457,7 +1445,7 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
         "west": 17.6,
         "south": 59.11,
         "east": 18.11,
-        "north": 59.42
+        "north": 59.38
       },
       {
         "west": 17.69,
@@ -1642,8 +1630,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "oslo-bysykkel": {
-    "readOn": "2026-10-13",
-    "sha256": "69135d164ac3fa4baaa40acc4bf9b7caaea8d489a9a4162317cefc0f45d0c9c2",
+    "readOn": "2026-12-14",
+    "sha256": "00b48fa0f17934dad5ebab3591ed2b41085d4b6127d4773e5ce095f34fc52d47",
     "modes": [],
     "outer": {
       "west": 10.6,
@@ -1661,8 +1649,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "bergen-bysykkel": {
-    "readOn": "2026-10-13",
-    "sha256": "3396a0da1c862a64c7517768e39e270806a9c2bdd45b325f50852cc555106bb6",
+    "readOn": "2026-12-14",
+    "sha256": "26771af84f9cfc78720f6eb1458f81085cc234e338254dd0159f311226954ce8",
     "modes": [],
     "outer": {
       "west": 5.24,
@@ -1680,8 +1668,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "trondheim-bysykkel": {
-    "readOn": "2026-11-02",
-    "sha256": "30fff6b9288af19f76f4157ed9664dbcebd95f05aef7149ad64818159bda5a8d",
+    "readOn": "2026-12-14",
+    "sha256": "36cbc2683642b69a37d12a92c87d9e3e2edde85d0a3f3688f36751a76351c678",
     "modes": [],
     "outer": {
       "west": 10.31,
@@ -1699,8 +1687,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "cabi-bikeshare": {
-    "readOn": "2026-11-02",
-    "sha256": "e945ea9897683b93c15e99d355ff0a2239ebb4d6297426d00ca4f936ea658b04",
+    "readOn": "2026-12-14",
+    "sha256": "b8e38362b2d13ba69689455ce7707783a187bd27b018d74237206b3f47726c9b",
     "modes": [],
     "outer": {
       "west": -77.47,
@@ -1718,8 +1706,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "divvy-bikeshare": {
-    "readOn": "2026-11-02",
-    "sha256": "a181f911c51ff6608c597ee66d380273e864c2fd6f28a303c528a8f7c1061e29",
+    "readOn": "2026-12-14",
+    "sha256": "914c87dbeeb1efcd741a7ddeabc1e683e6437c67819994527a06d0bafd323856",
     "modes": [],
     "outer": {
       "west": -87.89,
@@ -1737,8 +1725,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "baywheels-bikeshare": {
-    "readOn": "2026-11-02",
-    "sha256": "f7a1c3f6da3be3537bacb32502d6419e10b24a0e1050ba788034593aa518eca0",
+    "readOn": "2026-12-14",
+    "sha256": "3c547f4da1b7c272fddff5b0670573cbb885264a29a0a5c2fb11fb84a0c9abc0",
     "modes": [],
     "outer": {
       "west": -122.56,
@@ -1762,8 +1750,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "bluebikes-bikeshare": {
-    "readOn": "2026-11-02",
-    "sha256": "3918e8b9caefab4d139c5f5ff322887f92a6bbca7b315666ea927303e4646480",
+    "readOn": "2026-12-14",
+    "sha256": "533b9467279f4b05b7094735f80cd3107dbf78cbd4f2a151e18bfa54b71b4531",
     "modes": [],
     "outer": {
       "west": -71.3,
@@ -1787,8 +1775,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "valenbisi": {
-    "readOn": "2026-11-02",
-    "sha256": "ee60e319489cad210454070cef94077f8a518f8320ac68264300293911063ae4",
+    "readOn": "2026-12-14",
+    "sha256": "955e9485e2353873d91476393cc0cc410a30cae2c84c06a9afa11627a3b58810",
     "modes": [],
     "outer": {
       "west": -0.48,
@@ -1806,8 +1794,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "dublinbikes": {
-    "readOn": "2026-10-13",
-    "sha256": "92e344a0fc8335ae745b8e4229b47a25b4ce8a41d8eba67fe8f04eade4fc1392",
+    "readOn": "2026-12-14",
+    "sha256": "788434a5371cdb5075ee2d3976143daca39fefde9d1380a75e092852123a4fbf",
     "modes": [],
     "outer": {
       "west": -6.36,
@@ -1844,22 +1832,16 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "velov": {
-    "readOn": "2026-11-02",
-    "sha256": "b4e6927d4a5a655b9b741ec5c5282af7e93e73feb182de949d990d84c18771f4",
+    "readOn": "2026-12-14",
+    "sha256": "1a329546bf0b8a616cb5578259db4b90e15e1f3d7a480c52fd7b50ee551f8d3c",
     "modes": [],
     "outer": {
-      "west": 1.9,
+      "west": 4.73,
       "south": 45.64,
       "east": 5.02,
-      "north": 48.85
+      "north": 45.94
     },
     "areas": [
-      {
-        "west": 1.9,
-        "south": 48.75,
-        "east": 2,
-        "north": 48.85
-      },
       {
         "west": 4.73,
         "south": 45.64,
@@ -1869,8 +1851,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "naolib-velo": {
-    "readOn": "2026-11-02",
-    "sha256": "da59c248abdb7b09060d31463424133cf993a6d45d9f04bbe7608d4ee4a68068",
+    "readOn": "2026-12-14",
+    "sha256": "4e7952ec95cfd937f67f7679fc2378562ff328efa8f80bdf74a8210b83a2d76f",
     "modes": [],
     "outer": {
       "west": -1.64,
@@ -1888,8 +1870,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "velotoulouse": {
-    "readOn": "2026-11-02",
-    "sha256": "ee4573be0af69642ec25298e810316343e9b16480e645d05f76590efed83cf62",
+    "readOn": "2026-12-14",
+    "sha256": "1f02fc22c4f24575039163086951cc879d17d672907bb6ef8ad66b28b437747b",
     "modes": [],
     "outer": {
       "west": 0.95,
@@ -1907,8 +1889,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "veloh": {
-    "readOn": "2026-11-02",
-    "sha256": "4dcab9e5e22335e85a57b2a4695a6148f5b76df349238a2f36a9b91c1901dc72",
+    "readOn": "2026-12-14",
+    "sha256": "4262edc765c8a6291b476a517ba76521c332ff2d6374cdd6187920cc3d1d3cd5",
     "modes": [],
     "outer": {
       "west": 5.93,
@@ -1964,8 +1946,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "tampere-nysse": {
-    "readOn": "2026-11-02",
-    "sha256": "ca23e881a22186d107b9df1f7d7ebd8aeba4681f0537caca1069af2dbf2cdaf9",
+    "readOn": "2026-12-14",
+    "sha256": "d1cb6a7b8d31b5db5ee87c2d93f2922be74c2eddf7cf0971b07387aaacd9716d",
     "modes": [
       "bus",
       "tram"
@@ -1992,8 +1974,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "lehavre-lia": {
-    "readOn": "2026-11-02",
-    "sha256": "fd2310eaa55da8f3869ecd4d4a26cdb22068cec87d824190ad9b0351879c00b8",
+    "readOn": "2026-12-14",
+    "sha256": "a9e5a52608742ae7ae56e6dc1265ef7056c3cd72c835377389c15403fdcc8def",
     "modes": [
       "bus",
       "tram"
@@ -2014,8 +1996,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "prague-pid": {
-    "readOn": "2026-11-02",
-    "sha256": "dc7c81ca30552c8ca03356e73361c459d9c4dfdf0f992b294095c24075283515",
+    "readOn": "2026-12-14",
+    "sha256": "901f6f27748eb4cb1549242b4da5dc613166b4d710caa426663152f67ab49e51",
     "modes": [
       "bus",
       "cable",
@@ -2025,14 +2007,14 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
       "tram"
     ],
     "outer": {
-      "west": 12.78,
+      "west": 12.81,
       "south": 48.96,
       "east": 15.96,
       "north": 51.01
     },
     "areas": [
       {
-        "west": 12.78,
+        "west": 12.81,
         "south": 49.95,
         "east": 15.87,
         "north": 50.55
@@ -2044,7 +2026,7 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
         "north": 50.05
       },
       {
-        "west": 13.47,
+        "west": 13.22,
         "south": 48.96,
         "east": 15.28,
         "north": 49.55
@@ -2079,8 +2061,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "bordeaux-tbm": {
-    "readOn": "2026-11-02",
-    "sha256": "2bcf8ae42ddc336eee60fb324f54b79ad75f123601a6d6596ddd28f7a9b07adf",
+    "readOn": "2026-12-14",
+    "sha256": "6f2461d510c0bb04dd2e39a3991eb812260ac32319beea775dd577b927a04818",
     "modes": [
       "bus",
       "ferry",
@@ -2108,8 +2090,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "montpellier-tam": {
-    "readOn": "2026-10-13",
-    "sha256": "d776f805f90fd8d1b60a623fc4e2c1d3f2379b109153484da5d807532c3673de",
+    "readOn": "2026-12-14",
+    "sha256": "7257a8921369d58b0616bf1af86d13a7073971d7b1867b4c6ae78633e0ef8ab3",
     "modes": [
       "bus",
       "tram"
@@ -2130,8 +2112,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "nice-lignes-azur": {
-    "readOn": "2026-11-02",
-    "sha256": "6bf8c66feba1150790b2f00cd97e2e4142fd7b27d403524a98f889cd18f482f1",
+    "readOn": "2026-12-14",
+    "sha256": "02199c49a455ff4f7c345dd9f317a0a0d0a3fb2b61ca1f8294bc6a7cc09a8548",
     "modes": [
       "bus",
       "tram"
@@ -2158,8 +2140,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "ireland-nta": {
-    "readOn": "2026-11-02",
-    "sha256": "41e968bfd22c25486e02606cc44e03daeb5200e2fd1a6e4bcdf981f7c501e8f9",
+    "readOn": "2026-12-14",
+    "sha256": "a389cb70c269cd5ed0ce3988d84d4e717fa2d835b560dfd71e7464cd4ccf8a1b",
     "modes": [
       "bus",
       "rail",
@@ -2217,8 +2199,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "toronto-ttc": {
-    "readOn": "2026-10-13",
-    "sha256": "aca6ea14b0d48d3b231e6c012aadda831eae5fd263e4a663b7fdfa298b978682",
+    "readOn": "2026-12-14",
+    "sha256": "ec0783100397d39f33b57e8a4048245ed480e50cbf94c21cab891ca07d0c21d3",
     "modes": [
       "bus",
       "subway",
@@ -2240,8 +2222,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "calgary-transit": {
-    "readOn": "2026-11-02",
-    "sha256": "06ae2cc06acb731a350d8fda78ebe8152746851fcbec619336016fa5f2591894",
+    "readOn": "2026-12-14",
+    "sha256": "78bf7d11beb552a3694ffdaba8d3b73af99abf6a924ed6e11ff01494646a37b8",
     "modes": [
       "bus",
       "tram"
@@ -2262,8 +2244,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "edmonton-ets": {
-    "readOn": "2026-11-02",
-    "sha256": "b053b1bbdc06431a788da6305ca1dc6ca7fa201f000a08c7db60eaf38956ff53",
+    "readOn": "2026-12-14",
+    "sha256": "34ae3b89d3e65d4dea0681931c580845bbebd0b1b0c15acede5894fd8557f3a1",
     "modes": [
       "bus",
       "tram"
@@ -2284,8 +2266,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "halifax-transit": {
-    "readOn": "2026-10-13",
-    "sha256": "7953a826e90a087078d14ca2f500e4b6f721fb7433d29b83f5171f116827d714",
+    "readOn": "2026-12-14",
+    "sha256": "cc2821185b1087dd618dd9faad45bdfda67a22203ba7640f3c59671d9a91b2ee",
     "modes": [
       "bus",
       "ferry"
@@ -2327,8 +2309,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "mississauga-miway": {
-    "readOn": "2026-10-13",
-    "sha256": "d6c27a1bf776a4ad5aa3bfd380fb040c0752ebf4356ac52e694771a347f5dd19",
+    "readOn": "2026-12-14",
+    "sha256": "d3c4aae58bf4e7d317b0681f7945b66153db017b3c2ab3ddb35a4553561edffb",
     "modes": [
       "bus"
     ],
@@ -2348,8 +2330,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "durham-drt": {
-    "readOn": "2026-11-02",
-    "sha256": "65208e7dec36f372b311a2e1110f37597d760f55bc7409d5db077405cbf36a0e",
+    "readOn": "2026-12-14",
+    "sha256": "c1cc3121339b628c331ab4de22701c6e70431cf385d64f3a4f0b746ba6f8bde0",
     "modes": [
       "bus"
     ],
@@ -2390,8 +2372,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "boston-mbta": {
-    "readOn": "2026-11-02",
-    "sha256": "738fd1adb1647c51db837df537a5267dfe661874ddefe48db7f293b117d5257c",
+    "readOn": "2026-12-14",
+    "sha256": "87da990c7b5bdac988f9101982dbf5d3798daed8b60e6f5ddccdcb07f5c0390e",
     "modes": [
       "bus",
       "ferry",
@@ -2421,8 +2403,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "seattle-king-county": {
-    "readOn": "2026-11-02",
-    "sha256": "cb5f18bf0c1d709d6e094f4d879760add3823c99cfb7bf57692ef34b97340070",
+    "readOn": "2026-12-14",
+    "sha256": "b4a6ade0b81e12b8b07037bf7f1f3ede9ab441c1036c50ef0e1b4b5d2f0f7e5f",
     "modes": [
       "bus",
       "ferry",
@@ -2450,8 +2432,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "austin-capmetro": {
-    "readOn": "2026-10-13",
-    "sha256": "cafd69cda802f92ba1cb6dc586f54de5035be699a3b165a097a89a3675e46111",
+    "readOn": "2026-12-14",
+    "sha256": "d7dd8ac707d7ac51c196098c1e2c14c33dfd6f186264b637f7e11bb9002098e4",
     "modes": [
       "bus",
       "tram"
@@ -2478,8 +2460,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "vancouver-translink": {
-    "readOn": "2026-11-02",
-    "sha256": "78556fa2183aff62005bc3f96634064b0b9f03dab00d014cca57a4a85bc22bb0",
+    "readOn": "2026-12-14",
+    "sha256": "aa56e11b72ad919a6784a1b975b795d5aa4f87e43b6e553aaf696b454ead860e",
     "modes": [
       "bus",
       "ferry",
@@ -2502,8 +2484,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "montreal-stm": {
-    "readOn": "2026-11-02",
-    "sha256": "d620eedf32819f822568493fd6e349f7a3a1bba05dc87057c9621f6acc473f10",
+    "readOn": "2026-12-14",
+    "sha256": "4a680356f254ee2660dda57118a3d193517429888e7edda1007ba2718cf4515e",
     "modes": [
       "bus",
       "subway"
@@ -2569,8 +2551,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "portland-trimet": {
-    "readOn": "2026-11-02",
-    "sha256": "762c9e70e7da43247c3fa8d4e1de8f74d8b85977747130c4bd100ee011c3d7f1",
+    "readOn": "2026-12-14",
+    "sha256": "c866285b356b005eea65348b20345dcd5d718ec2af4ab1bf2a3d1cc0471bc614",
     "modes": [
       "bus",
       "cable",
@@ -2599,8 +2581,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "toronto-bikeshare": {
-    "readOn": "2026-11-02",
-    "sha256": "1cb093bf6c72184960a5571b0556046ffa028fe4ac5fd3aff85a0b38336c87e5",
+    "readOn": "2026-12-14",
+    "sha256": "7cb4ee2d3ba7b48e95715b093afc1655e226118df6dfe59531d5777f68ea4994",
     "modes": [],
     "outer": {
       "west": -79.65,
@@ -2660,8 +2642,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "brisbane-translink": {
-    "readOn": "2026-11-02",
-    "sha256": "5883eae5e4ced21d0b1a69d4eb29c57aad9af04e9857d1210a3f3eaafc183938",
+    "readOn": "2026-12-14",
+    "sha256": "d00fb3b7097a80b8d8d494e511e4e1af0d1dda45c6f94ae4cdec932dbb8e9a3e",
     "modes": [
       "bus",
       "ferry",
@@ -2696,8 +2678,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "adelaide-metro": {
-    "readOn": "2026-11-02",
-    "sha256": "89c8deb1adb7b73ba1b3a1eead2e70817b46a4f4186b9cb7a1f3ec26bd59cadb",
+    "readOn": "2026-12-14",
+    "sha256": "b3d1d7ea0d2159a805e28c5bf49d3fb462f27526eaab6904c11e3029494de45a",
     "modes": [
       "bus",
       "ferry",
@@ -2828,8 +2810,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "auckland-at": {
-    "readOn": "2026-11-02",
-    "sha256": "3299b6ee544cc32d1286e6e34024450ae28e263c83b05f652f734311fbc864fa",
+    "readOn": "2026-12-14",
+    "sha256": "d58591cb109973da84778bc0ec0bf595c287e0831d728afd9db39d1b08a86a93",
     "modes": [
       "bus",
       "ferry",
@@ -2875,8 +2857,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "wellington-metlink": {
-    "readOn": "2026-10-13",
-    "sha256": "24bb421bc136c32c4ebe98d00ea451f4fd7877106f6452c96a0be37abb18bc89",
+    "readOn": "2026-12-14",
+    "sha256": "1ba92e6a02f6d39457e2e2d9a8f4bb5c8cef9e7e15131e59bad229f697b4d048",
     "modes": [
       "bus",
       "ferry",
@@ -2899,8 +2881,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "japan-toei-bus": {
-    "readOn": "2026-10-13",
-    "sha256": "6b442c3038dd5bfcdabebcf408a717f5dffc313c91fda56152e7f057631315a2",
+    "readOn": "2026-12-14",
+    "sha256": "4db55ec27599d9895cc67dca15834fc8d6a7e6fe8a0f33e4cd6cdbc595dce2fc",
     "modes": [
       "bus"
     ],
@@ -2943,20 +2925,20 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "japan-sendai-bus": {
-    "readOn": "2026-11-02",
-    "sha256": "b3ab48c53f9e9955d132c56f373c955107fe7a355d7523a8391452f63274ea6f",
+    "readOn": "2026-12-14",
+    "sha256": "083fd80a6cd4918aa00e2f6f9070143e059d50da0955dffce31355d24fc60b29",
     "modes": [
       "bus"
     ],
     "outer": {
-      "west": 140.5,
+      "west": 140.52,
       "south": 38.13,
       "east": 141.05,
       "north": 38.44
     },
     "areas": [
       {
-        "west": 140.5,
+        "west": 140.52,
         "south": 38.13,
         "east": 141.05,
         "north": 38.44
@@ -2964,8 +2946,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "japan-aomori-bus": {
-    "readOn": "2026-10-13",
-    "sha256": "8cb12cb27d29224afa9f38b816f34d8e7492e98d1ee31ba6bb7869fabe4f5b31",
+    "readOn": "2026-12-14",
+    "sha256": "39f373957bda548b704c6fec882deaa92cdfa8c5e8d1e94ba75fce537ecdb7dd",
     "modes": [
       "bus"
     ],
@@ -3087,8 +3069,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "japan-kanetsu-bus": {
-    "readOn": "2026-10-13",
-    "sha256": "2a36f8a33e7aa5c4f47f5f78460683903e122f984a7968cb19961d62b7d4cc4f",
+    "readOn": "2026-12-14",
+    "sha256": "bfc8ce77f77805d30f6106015df72b30c43fb0199bf3d8d56a66d0e27e08a92a",
     "modes": [
       "bus"
     ],
@@ -3180,8 +3162,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "japan-takasaki-bus": {
-    "readOn": "2026-10-13",
-    "sha256": "c14b275c0eaa7a386b04e8967c9ea20590fefdf0aa6d7e7616cc706ea02f75c9",
+    "readOn": "2026-12-14",
+    "sha256": "b1041fa5e65f109c1403188048dc4a44186bbbf4c818497214ffb7c8d106b4cb",
     "modes": [
       "bus"
     ],
@@ -3201,8 +3183,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "japan-keifuku-bus": {
-    "readOn": "2026-10-13",
-    "sha256": "d39cb6bcfba170f32b53b4a69f789bb3c9acb6d2dfe74aafaa8e035baef47652",
+    "readOn": "2026-12-14",
+    "sha256": "d7ca918adadbf3dfcc47e1951d1ea213cb679a7b50eea8313eb41b8de0d9539e",
     "modes": [
       "bus"
     ],
@@ -3270,8 +3252,8 @@ export const LIVE_SOURCE_AREAS: Readonly<Record<string, DerivedSource>> = {
     ]
   },
   "japan-suginami-slow-mobility": {
-    "readOn": "2026-10-13",
-    "sha256": "8a6dbe22f7980644463c97916db357976878216a26c92729eed52d11646fe774",
+    "readOn": "2026-12-14",
+    "sha256": "7c9ba4c71e17d933015a720dcc4f0b88d17d75ee4fd51c861e0ed5bb82f4ea0d",
     "modes": [
       "bus"
     ],
