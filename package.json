@@ -12,7 +12,7 @@
     "packages/frontend",
     "packages/backend"
   ],
-  "packageManager": "bun@1.4.3",
+  "packageManager": "bun@1.4.5",
   "scripts": {
     "dev": "bun run --cwd packages/backend dev & bun run --cwd packages/frontend start",
     "dev:frontend": "bun run --cwd packages/frontend start",
@@ -29,6 +29,7 @@
     "lint": "biome check . && bun run lint:frontend",
     "typecheck": "bun check -b && bun check -p packages/backend/tsconfig.tools.json && bun run --cwd packages/frontend typecheck && bun run --cwd packages/sdk typecheck && bun run --cwd packages/maps typecheck",
     "test": "bun run --cwd packages/backend test && bun run --cwd packages/sdk test && bun run test:maps && bun run test:map-service && bun run test:frontend",
+    "check": "bun run doctor:oxy && bun run build:contracts && bun run build:sdk && bun run build:maps && bun run typecheck && bun run check:docs && bun run build:backend && bun run lint && bun run check:assets && bun run test && bun run smoke:sdk && bun run test:gates && bun run validate:agents-md && bun run check:migrations && bun run check:openapi && bun run check:contracts && bun run check:images && bun run check:dockerfile && bun run test:gates:lockfile && bun run check:lockfile",
     "doctor:oxy": "oxy-doctor --ci",
     "db:generate": "bun run --cwd packages/backend db:generate",
     "db:migrate": "bun run --cwd packages/backend db:migrate",
@@ -67,10 +68,12 @@
     "smoke:sdk": "bun run --cwd packages/sdk smoke",
     "check:dockerfile": "bun ./scripts/check-dockerfile-workspaces.mjs",
     "lint:fix": "biome check --write .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "check:assets": "bun run --cwd packages/frontend map:style:check && bun run --cwd packages/frontend map:thumbs:check && bun run --cwd packages/frontend map:glyphs:check && bun run --cwd packages/frontend map:sprite:check && bun run --cwd packages/frontend brand:check && bun run --cwd packages/frontend landmarks:check && bun run --cwd packages/frontend check:worker-wire",
+    "check:images": "python3 -m unittest discover -s .github/scripts -p test_deploy_backend.py && python3 -B -m unittest discover -s .github/scripts -p test_reviewed_image.py && python3 -B .github/scripts/reviewed-image.py check"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.5.15",
+    "@biomejs/biome": "2.6.11",
     "@oxy.so/doctor": "1.10.1",
     "typescript": "^5.9.3"
   },

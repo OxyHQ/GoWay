@@ -64,11 +64,12 @@ local backend routes every mode.
 ### Checks
 
 ```bash
+bun run check            # what CI runs: lint, typecheck, test and the gates below, never writing
 bun run typecheck        # bun check (TypeScript 7) on contracts, backend, its tools program and the SDK; tsc on the frontend
 bun run lint             # Biome (lint + format check) everywhere, then the frontend's minimal Expo ESLint
 bun run lint:fix         # apply Biome's safe fixes and formatting
 bun run format           # Biome formatter only
-bun run test             # bun test
+bun run test             # every package's own suite (the backend's needs the Postgres above)
 bun run check:migrations # deploy-phase markers + no $1 placeholders in generated SQL
 bun run check:routing    # api.goway.to returns REAL drive, walk and bike routes (Barcelona, Madrid), never a straight line
 bun run check:lockfile   # bun.lock matches the manifests it describes
@@ -78,7 +79,7 @@ bun run check:contracts  # every named contract schema converts to JSON Schema
 bun run openapi          # regenerate openapi.json after a contract change
 ```
 
-CI runs all of these, and the AWS deploy is a JOB of the CI workflow with
+CI runs all of these except `check:routing`, and the AWS deploy is a JOB of the CI workflow with
 `needs:` those jobs — not a workflow with its own `push` trigger, which would
 race CI and always win. The Cloudflare frontend deploy is a second such job
 (`deploy-frontend`), for the same reason and on the same gates.

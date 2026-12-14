@@ -8,11 +8,18 @@ Oxy's open map and geographic platform: the consumer app at `goway.to`, the publ
 bun install                  # postinstall builds contracts, sdk, maps
 cp packages/backend/.env.example packages/backend/.env   # then fill it (README.md)
 bun run dev                  # backend + frontend (dev:backend, dev:frontend alone)
-bun run lint && bun run typecheck && bun run test
 bun run lint:fix             # Biome write mode
-bun run check:migrations && bun run check:openapi && bun run test:gates
-bun run validate:agents-md   # byte budget for every AGENTS.md
 ```
+
+| Command | Does |
+|---|---|
+| `bun run lint` | Read-only style and lint checks. |
+| `bun run format` | Writes formatting. |
+| `bun run typecheck` | Type checks. |
+| `bun run test` | Tests. |
+| `bun run check` | What CI runs: lint, typecheck and test together, never modifying files. |
+
+`check` also runs every `check:*`/`test:gates` gate; the backend tests need the Postgres from `README.md`. CI's browser jobs (`city3d`, `devconsole`) and the Python worker stay CI-only.
 
 ## Map
 
@@ -52,7 +59,7 @@ bun run validate:agents-md   # byte budget for every AGENTS.md
 
 ## Testing and PRs
 
-- Run `lint`, `typecheck`, `test` plus the `check:*` gate for the area you touched; CI (`.github/workflows/ci.yml`) runs them all.
+- Run `bun run check` (or the scripts for the area you touched); CI (`.github/workflows/ci.yml`) runs the same.
 - Deploys run via `workflow_call` from CI; never dispatch by hand. Never publish to npm from a laptop.
 - Secrets come from `.env` files and GitHub secrets; never print or commit them.
 

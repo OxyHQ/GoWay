@@ -242,14 +242,13 @@ jobs:
         # runtime image is still compiled by tsc 5.9, so this keeps that
         # compile in CI, as `tsc -b` in `typecheck` used to.
         run: bun run build:backend
-      - name: Lint and format (Biome)
-        # One root config (`biome.jsonc`) for every package. `ci` is `check`
-        # without writes: lint errors AND unformatted files fail.
-        run: bunx biome ci .
-      - name: Lint the frontend's Expo-only rules (ESLint)
-        # The minimal `packages/frontend/eslint.config.js`: only rules Biome has
-        # no equivalent for (EXPO_PUBLIC_* inlining, React Compiler rules).
-        run: bun run lint:frontend
+      - name: Lint and format (Biome, then the frontend's Expo-only ESLint)
+        # `bun run lint`: `biome check .` with the one root config
+        # (`biome.jsonc`) for every package, read-only, so lint errors AND
+        # unformatted files fail; then the minimal
+        # `packages/frontend/eslint.config.js`, only rules Biome has no
+        # equivalent for (EXPO_PUBLIC_* inlining, React Compiler rules).
+        run: bun run lint
 
       - name: Validate the map style documents
         # A broken MapLibre style document fails SILENTLY — a wrong
