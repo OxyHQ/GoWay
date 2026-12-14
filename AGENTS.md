@@ -19,7 +19,7 @@ bun run lint:fix             # Biome write mode
 | `bun run test` | Tests. |
 | `bun run check` | What CI runs: lint, typecheck and test together, never modifying files. |
 
-`check` also runs every `check:*`/`test:gates` gate; the backend tests need the Postgres from `README.md`. CI's browser jobs (`city3d`, `devconsole`) and the Python worker stay CI-only.
+`check` also runs the gates CI runs (`check:*` but `check:routing`, `test:gates*`); the backend tests need the Postgres from `README.md`. CI's browser jobs (`city3d`, `devconsole`) and the Python worker stay CI-only.
 
 ## Map
 
