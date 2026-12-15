@@ -1,2 +1,5 @@
 # Biome adoption: formatter-only commit (`style: format with Biome`).
 cdebd8e58296db42d512fe65570405e5634dfa48
+
+# Biome 2.6.11: the format pass (squashed into #345 with the standard developer commands)
+0a4d74ce978a3b7926fa5d93f6c5c3da4604b431
