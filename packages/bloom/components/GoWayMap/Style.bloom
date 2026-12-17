@@ -1,0 +1,56 @@
+// GoWay's published map styles (`packages/contracts/src/map-style-names.ts`), as a `MapView` loads them: a MapLibre document on
+// GoWay's origin, `https://goway.to/map/styles/<style>/<light>.json`, one per style and light the catalogue lists. A style that
+// follows the light is drawn day in a light scheme and night in a dark one; a style with one light keeps it.
+//
+// Only the styles GoWay offers are here: the imagery styles (`satellite`, `hybrid`) are not published yet, and a map never draws a
+// style that is not. `packages/maps/test/bloomPackage.test.ts` holds this list to the contract's catalogue.
+
+/// GoWay's origin: where its style documents are served.
+public let GOWAY_ORIGIN = "https://goway.to"
+
+/// A published GoWay style, in the order GoWay's picker shows them.
+public enum GoWayMapStyle: String, Equatable {
+  case standard
+  case streets
+  case outdoors
+  case navigation
+  case monochrome
+  case light
+  case dark
+}
+
+/// The light a style is drawn in.
+public enum GoWayMapLight: String, Equatable {
+  case day
+  case dawn
+  case dusk
+  case night
+}
+
+extension GoWayMapStyle {
+  /// The lights the style is published in; the first is its default.
+  public var lights: [GoWayMapLight] {
+    switch self {
+    case .standard:
+      return [.day, .dawn, .dusk, .night]
+    case .streets, .outdoors, .navigation, .monochrome:
+      return [.day, .night]
+    case .light:
+      return [.day]
+    case .dark:
+      return [.night]
+    }
+  }
+
+  /// The light the style is drawn in for `scheme`: day in light, night in dark, where the style follows the light; its one light
+  /// where it keeps one.
+  public func light(for scheme: ColorScopeMode) -> GoWayMapLight {
+    let wanted: GoWayMapLight = scheme == .dark ? .night : .day
+    return self.lights.contains(wanted) ? wanted : self.lights[0]
+  }
+
+  /// The style's document for `scheme`, as `MapView(style:)` takes it.
+  public func url(for scheme: ColorScopeMode) -> String {
+    "\(GOWAY_ORIGIN)/map/styles/\(self.rawValue)/\(self.light(for: scheme).rawValue).json"
+  }
+}

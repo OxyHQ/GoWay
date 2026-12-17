@@ -1,0 +1,43 @@
+import GoWayMap
+
+// The compact data credit (`packages/maps/test/compactCredit.test.ts`, ported): spelled out when the map loads, folded only by its
+// own timer or the reader's first move or press, and opened again from its ⓘ.
+
+func run(_ events: [CreditEvent], from: CreditState = CreditState()) -> CreditState {
+  var state = from
+  for event in events { state = creditReduced(state, event) }
+  return state
+}
+
+test("the credit is spelled out when the map loads, and folds after five seconds or at the first interaction") {
+  #expect(CreditState().expanded)
+  #expect(CREDIT_AUTO_COLLAPSE_MS == 5000)
+  #expect(run([.elapsed]).expanded == false)
+  #expect(run([.mapInteraction]).expanded == false)
+  #expect(run([.toggle]).expanded == false)
+}
+
+test("the ⓘ opens it again, and the timer never folds what the reader opened") {
+  let reopened = run([.elapsed, .toggle])
+  #expect(reopened.expanded)
+  #expect(run([.elapsed], from: reopened).expanded)
+  // Going back to the map does fold it, and so does the ⓘ.
+  #expect(run([.mapInteraction], from: reopened).expanded == false)
+  #expect(run([.toggle], from: reopened).expanded == false)
+}
+
+test("an interaction once folded changes nothing") {
+  let folded = run([.mapInteraction])
+  #expect(creditReduced(folded, .mapInteraction) == folded)
+  #expect(creditReduced(folded, .elapsed) == folded)
+}
+
+test("the credit names OpenMapTiles and OpenStreetMap, each linked to its own page") {
+  #expect(MAP_DATA_CREDITS.map { $0.label } == ["© OpenMapTiles", "© OpenStreetMap"])
+  #expect(MAP_DATA_CREDITS.map { $0.href } == ["https://www.openmaptiles.org/", "https://www.openstreetmap.org/copyright"])
+}
+
+test("the ⓘ says what it does") {
+  #expect(creditToggleLabel(true) == "Hide map credits")
+  #expect(creditToggleLabel(false) == "Show map credits")
+}

@@ -2,7 +2,7 @@
  * Write GoWay's logo out as static SVG files, and fail on drift.
  *
  * ```bash
- * bun run --cwd packages/frontend brand          # write public/brand/*.svg
+ * bun run --cwd packages/frontend brand          # write public/brand/*.svg and packages/bloom/brand/*.svg
  * bun run --cwd packages/frontend brand:check    # fail if they are out of date
  * ```
  *
@@ -39,7 +39,7 @@ import { fileURLToPath } from 'node:url';
 import { GOWAY_INK, GOWAY_MARK, GOWAY_WORDMARK, type GowayArtwork } from '@goway.to/maps/brand';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
-const OUTPUT_DIR = resolve(HERE, '..', 'public', 'brand');
+const ROOT = resolve(HERE, '..', '..', '..');
 
 /**
  * Serialise one artwork to a standalone SVG document.
@@ -59,9 +59,25 @@ function render(artwork: GowayArtwork, label: string): string {
   );
 }
 
+/**
+ * The art Bloom's map draws the mark from (`packages/bloom`): the same paths, as `bloom gen illustrations` reads them. Bloom's
+ * illustration subset is drawing only, so no `role` or `aria-label` here: the Bloom view names the mark itself.
+ */
+function renderArt(artwork: GowayArtwork): string {
+  const paths = artwork.paths
+    .map((path) => `<path fill="${GOWAY_INK[path.ink]}" d="${path.d}"/>`)
+    .join('');
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${artwork.viewBox}">${paths}</svg>\n`;
+}
+
+/** Each file, by its path from the repository's root. */
 const OUTPUTS: { file: string; body: string }[] = [
-  { file: 'goway-wordmark.svg', body: render(GOWAY_WORDMARK, 'GoWay') },
-  { file: 'goway-mark.svg', body: render(GOWAY_MARK, 'GoWay') },
+  {
+    file: 'packages/frontend/public/brand/goway-wordmark.svg',
+    body: render(GOWAY_WORDMARK, 'GoWay'),
+  },
+  { file: 'packages/frontend/public/brand/goway-mark.svg', body: render(GOWAY_MARK, 'GoWay') },
+  { file: 'packages/bloom/brand/goway-wordmark.svg', body: renderArt(GOWAY_WORDMARK) },
 ];
 
 async function main(): Promise<void> {
@@ -70,18 +86,16 @@ async function main(): Promise<void> {
 
   if (checkOnly) {
     for (const { file, body } of OUTPUTS) {
-      const path = join(OUTPUT_DIR, file);
+      const path = join(ROOT, file);
       let committed: string;
       try {
         committed = await readFile(path, 'utf8');
       } catch {
-        problems.push(`public/brand/${file} is missing — run \`bun run brand\``);
+        problems.push(`${file} is missing — run \`bun run brand\``);
         continue;
       }
       if (committed !== body) {
-        problems.push(
-          `public/brand/${file} is out of date — run \`bun run brand\` and commit the result`,
-        );
+        problems.push(`${file} is out of date — run \`bun run brand\` and commit the result`);
       }
     }
 
@@ -97,10 +111,11 @@ async function main(): Promise<void> {
     return;
   }
 
-  await mkdir(OUTPUT_DIR, { recursive: true });
   for (const { file, body } of OUTPUTS) {
-    await writeFile(join(OUTPUT_DIR, file), body, 'utf8');
-    console.log(`brand: wrote public/brand/${file} (${body.length} bytes)`);
+    const path = join(ROOT, file);
+    await mkdir(dirname(path), { recursive: true });
+    await writeFile(path, body, 'utf8');
+    console.log(`brand: wrote ${file} (${body.length} bytes)`);
   }
 }
 

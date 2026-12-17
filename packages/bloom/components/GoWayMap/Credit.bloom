@@ -1,0 +1,92 @@
+// The map's data credit, bottom-trailing on every map (`@goway.to/maps`' `MapAttribution` and `compactCredit.ts`, ported): the
+// sources GoWay's tiles oblige, in the OSMF Attribution Guidelines' compact form
+// (https://osmfoundation.org/wiki/Licence/Attribution_Guidelines). It is spelled out when the map loads and folds into an ⓘ in
+// the same corner after `CREDIT_AUTO_COLLAPSE_MS` or at the reader's first move or press on the map; the ⓘ shows it again. The
+// links stay links. `GoWayMap` draws it, and nothing turns it off.
+
+/// How long the credit stays spelled out after the map has loaded, in milliseconds.
+public let CREDIT_AUTO_COLLAPSE_MS = 5000
+
+/// A source the credit names: its own words and where they link.
+public struct MapCreditLink: Equatable {
+  public let label: String
+  public let href: String
+}
+
+/// The credit GoWay's tiles oblige: OpenMapTiles' schema and OpenStreetMap's data, in the words each asks for.
+public let MAP_DATA_CREDITS: [MapCreditLink] = [
+  MapCreditLink(label: "© OpenMapTiles", href: "https://www.openmaptiles.org/"),
+  MapCreditLink(label: "© OpenStreetMap", href: "https://www.openstreetmap.org/copyright"),
+]
+
+/// What happens to the credit.
+public enum CreditEvent: Equatable {
+  /// `CREDIT_AUTO_COLLAPSE_MS` have passed since the map loaded.
+  case elapsed
+  /// The reader moved or pressed the map (never a move the app made).
+  case mapInteraction
+  /// The reader pressed the ⓘ.
+  case toggle
+}
+
+/// Whether the credit is spelled out, and whether it is still in its opening period, where the timer may fold it (once the reader
+/// has pressed the ⓘ or touched the map, only they decide).
+public struct CreditState: Equatable {
+  public var expanded: Bool = true
+  public var auto: Bool = true
+}
+
+/// The credit after `event`.
+public func creditReduced(_ state: CreditState, _ event: CreditEvent) -> CreditState {
+  switch event {
+  case .elapsed:
+    // A credit the reader opened themselves is not folded under them.
+    return state.auto ? CreditState(expanded: false, auto: false) : state
+  case .mapInteraction:
+    // Back to the map: the credit gets out of the way, and stays reachable.
+    return state.expanded || state.auto ? CreditState(expanded: false, auto: false) : state
+  case .toggle:
+    return CreditState(expanded: !state.expanded, auto: false)
+  }
+}
+
+/// The ⓘ's name: what pressing it does.
+public func creditToggleLabel(_ expanded: Bool) -> String {
+  expanded
+    ? String(localized: "gowayMap.credit.hide", defaultValue: "Hide map credits")
+    : String(localized: "gowayMap.credit.show", defaultValue: "Show map credits")
+}
+
+/// The credit's plate: the sources spelled out and the ⓘ, or the ⓘ alone.
+struct MapCredit: View {
+  let expanded: Bool
+  let onToggle: () -> Void
+
+  var body: some View {
+    HStack(alignment: .center, spacing: .xs) {
+      if expanded {
+        for link in MAP_DATA_CREDITS {
+          Button {
+            Text(link.label).font(.caption1).foreground(.secondaryText).underline().lines(1)
+          }
+          .style(.plain)
+          .size(.xs)
+          .link(link.href)
+          .label(link.label)
+        }
+      }
+      Button(Icon(.informationLine))
+        .style(.plain)
+        .tint(.neutral)
+        .size(.xs)
+        .iconOnly()
+        .label(creditToggleLabel(expanded))
+        .accessibilityState(expanded: expanded)
+        .onPress { onToggle() }
+    }
+    .padding(.horizontal, .sm)
+    .padding(.vertical, "2xs")
+    .background("card/80")
+    .corner(.sm)
+  }
+}
