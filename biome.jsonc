@@ -32,7 +32,10 @@
       "!packages/reconstruction-worker",
       // Dated audit evidence (captured inputs, logs, proof records): a record of
       // what was measured, never rewritten.
-      "!docs/audits"
+      "!docs/audits",
+      // GENERATED from the logo's geometry by `packages/frontend/scripts/build-brand.ts`
+      // (`brand:check` compares the bytes): the Bloom package's art, drawing only.
+      "!packages/bloom/brand"
     ]
   },
   // Biome 2.6 added Markdown and YAML formatters. Neither was ever formatted here:
@@ -98,6 +101,15 @@
     }
   },
   "overrides": [
+    {
+      // The Bloom package's manifest (packages/bloom/bloom.json) is JSON with comments and
+      // trailing commas, as Bloom reads it.
+      "includes": ["**/bloom.json"],
+      "json": {
+        "parser": { "allowComments": true, "allowTrailingCommas": true },
+        "formatter": { "trailingCommas": "all" }
+      }
+    },
     {
       // Linted but NOT formatted: the backend's `poiTags.test.ts` reads this file
       // as TEXT and matches each `['group', [ ...classes ]]` entry on one line

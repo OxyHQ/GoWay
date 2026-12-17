@@ -1,0 +1,101 @@
+// GoWay's map for Bloom apps: Bloom's `MapView` drawn in a GoWay style, the GoWay mark bottom-leading and the data credit
+// bottom-trailing (packages/maps/AGENTS.md: every map carries both, and no parameter turns either off).
+//
+//     GoWayMap(camera: .center(home, zoom: 15), markers: [MapMarker(id: "home", coordinate: home, label: "€950")])
+//       .frame(height: "240")
+//
+// Everything else is `MapView`'s, with its meaning: the camera by value (`initial`, `camera`), the app's own presses on it
+// (`controller`), markers as data, clusters, and the camera and presses it reports. The style follows the scheme the map is drawn in
+// (`@Environment(\.colorScheme)`): day in light, night in dark, for a style that follows the light (`GoWayMapStyle.url(for:)`).
+
+/// How wide the mark draws: the lockup at 48 points tall, the smallest it stays legible at (`@goway.to/maps`' `MAP_BRAND_WIDTH`).
+public let MAP_BRAND_WIDTH = 76.0
+
+/// A map of the world in a GoWay style, with GoWay's mark and the data's credit.
+public struct GoWayMap: View {
+  /// The GoWay style; its light follows the scheme the map is drawn in.
+  public var style: GoWayMapStyle = .standard
+  /// Where the map opens when `camera` is none: none is the whole world.
+  public var initial: MapCamera? = none
+  /// Where the camera is: it opens there, and moves there whenever the value changes.
+  public var camera: MapCamera? = none
+  /// The camera the app drives from its own presses (`fitBounds`, `move`).
+  public var controller: MapController? = none
+  /// The markers.
+  public var markers: [MapMarker] = []
+  /// The marker drawn active (and never folded into a cluster).
+  public var selectedId: String? = none
+  /// Group nearby markers into clusters; none draws every marker.
+  public var clustering: MapClustering? = none
+  /// The app's own view for a marker or a cluster, given what it draws and the press to call from its own press.
+  public var marker: ((MapMarkerItem, () -> Void) -> View)? = none
+  /// The camera while it moves and when it settles.
+  public var onCameraChanged: ((MapCameraChange) -> Void)? = none
+  /// A press on the map that no marker took, at its coordinate.
+  public var onPress: ((GeoCoordinate) -> Void)? = none
+  /// A marker was pressed.
+  public var onMarkerPress: ((MapMarker) -> Void)? = none
+  /// A cluster was pressed (the map zooms in to its markers).
+  public var onClusterPress: ((MapCluster) -> Void)? = none
+
+  @Environment(\.colorScheme) private var scheme
+  @State private var credit = CreditState()
+  /// The map has drawn its first camera: the credit's opening period starts.
+  @State private var loaded = false
+
+  public var body: some View {
+    MapView(
+      style: style.url(for: scheme),
+      initial: initial,
+      camera: camera,
+      controller: controller,
+      markers: markers,
+      selectedId: selectedId,
+      clustering: clustering,
+      marker: marker,
+      overlay: MapCredit(expanded: credit.expanded, onToggle: { credit = creditReduced(credit, .toggle) })
+        .padding(.horizontal, .sm)
+        .padding(.bottom, .xs),
+      leadingOverlay: GoWayMark().padding(.horizontal, .sm).padding(.bottom, .xs),
+      onCameraChanged: { change in
+        if change.source == .user { touched() }
+        if change.isFinal && !loaded { loaded = true }
+        onCameraChanged?(change)
+      },
+      onPress: { at in
+        touched()
+        onPress?(at)
+      },
+      onMarkerPress: { m in
+        touched()
+        onMarkerPress?(m)
+      },
+      onClusterPress: { c in
+        touched()
+        onClusterPress?(c)
+      },
+    )
+    .task(id: loaded) {
+      guard loaded else { return }
+      do {
+        try await sleep(for: .milliseconds(CREDIT_AUTO_COLLAPSE_MS))
+        credit = creditReduced(credit, .elapsed)
+      } catch {}
+    }
+  }
+
+  /// The reader moved or pressed the map: the credit folds, once.
+  func touched() {
+    let next = creditReduced(credit, .mapInteraction)
+    if next != credit { credit = next }
+  }
+}
+
+/// GoWay's mark: the wordmark, drawn from its geometry (never fetched), in its own ink in both schemes (its outline separates it from
+/// any map under it). It names GoWay to a screen reader, and takes no press: it is not a link.
+struct GoWayMark: View {
+  var body: some View {
+    GowayWordmarkIllustration(size: MAP_BRAND_WIDTH)
+      .allowsHitTesting(false)
+  }
+}

@@ -1,0 +1,15 @@
+import GoWayMap
+
+// The style documents a map loads (`map-style-names.ts`' catalogue and paths): a style that follows the light is day in light and
+// night in dark; one with a light of its own keeps it.
+
+test("a style that follows the light is day in light and night in dark") {
+  #expect(GoWayMapStyle.standard.url(for: .light) == "https://goway.to/map/styles/standard/day.json")
+  #expect(GoWayMapStyle.standard.url(for: .dark) == "https://goway.to/map/styles/standard/night.json")
+  #expect(GoWayMapStyle.streets.url(for: .dark) == "https://goway.to/map/styles/streets/night.json")
+}
+
+test("a style with one light keeps it in both schemes") {
+  #expect(GoWayMapStyle.light.url(for: .dark) == "https://goway.to/map/styles/light/day.json")
+  #expect(GoWayMapStyle.dark.url(for: .light) == "https://goway.to/map/styles/dark/night.json")
+}

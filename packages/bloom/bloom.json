@@ -1,0 +1,16 @@
+{
+  "$schema": "https://unpkg.com/@oxy.so/bloom-language-compiler/schema/bloom.schema.json",
+  // GoWay's map for Bloom apps (Homiio's, and any other): Bloom's own `MapView` drawn in a GoWay style, with the GoWay mark
+  // bottom-leading and the data credit bottom-trailing on every map, as `@goway.to/maps` draws them for React (packages/maps/AGENTS.md).
+  // A library, not a Bun workspace: nothing here is JavaScript. An app depends on it by path, from a GoWay checkout beside its own
+  // (`"GoWay": { "path": "../../../GoWay/packages/bloom" }`), and `import GoWayMap`.
+  //
+  // `brand/goway-wordmark.svg` is written from the logo's geometry by `packages/frontend/scripts/build-brand.ts` (`bun run brand`,
+  // gated by `brand:check`); the mark's view is generated from it with
+  // `bloom gen illustrations packages/bloom/brand --out packages/bloom/components/GoWayMap --aspect`.
+  // `packages/maps/test/bloomPackage.test.ts` holds the styles, the credit and its words to the TypeScript package's.
+  "name": "GoWay",
+  "dependencies": {
+    "Bloom": "3.0.0",
+  },
+}
