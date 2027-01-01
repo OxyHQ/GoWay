@@ -102,6 +102,29 @@ async function box(page: Page, testId: string) {
   return found;
 }
 
+/**
+ * Open a surface and close it with Escape, as a person does. A dialog hears
+ * Escape only once it has taken the keyboard (its entry effect has run and
+ * focus has moved inside it, a frame after it paints), so the press waits for
+ * that: a key sent the instant the surface is visible is not something a
+ * person can do, and a slow runner loses it.
+ */
+async function openAndEscape(page: Page, triggerId: string, surfaceId: string) {
+  await page.getByTestId(triggerId).click();
+  const surface = page.getByTestId(surfaceId);
+  await surface.waitFor();
+  await surface.evaluate(
+    (node) =>
+      new Promise<void>((done) => {
+        const check = () =>
+          node.contains(document.activeElement) ? done() : requestAnimationFrame(check);
+        check();
+      }),
+  );
+  await page.keyboard.press('Escape');
+  await surface.waitFor({ state: 'hidden' });
+}
+
 const placeRow = (page: Page) => page.locator('[data-testid^="place-row-"]').first();
 
 /** Out of a place, if one is open, back to the list. */
@@ -137,19 +160,9 @@ try {
   });
 
   // The overlays first: the sheet, once raised, covers the map's top bar.
-  await step(page, 'map settings', async () => {
-    await page.getByTestId('map-settings').click();
-    await page.getByTestId('map-settings-modal').waitFor();
-    await page.keyboard.press('Escape');
-    await page.getByTestId('map-settings-modal').waitFor({ state: 'hidden' });
-  });
+  await step(page, 'map settings', () => openAndEscape(page, 'map-settings', 'map-settings-modal'));
 
-  await step(page, 'map style', async () => {
-    await page.getByTestId('map-style-button').click();
-    await page.getByTestId('map-style-picker').waitFor();
-    await page.keyboard.press('Escape');
-    await page.getByTestId('map-style-picker').waitFor({ state: 'hidden' });
-  });
+  await step(page, 'map style', () => openAndEscape(page, 'map-style-button', 'map-style-picker'));
 
   await step(page, 'drag the sheet up by its body', async () => {
     const start = (await box(page, 'explore-panel-handle')).y;
