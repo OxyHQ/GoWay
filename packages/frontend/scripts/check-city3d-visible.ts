@@ -822,6 +822,18 @@ const NIGHT_MAX_SPECKLE_PCT = 0.1;
  * these give each pixel's coverage by the city ({@link layeredPct}).
  */
 async function overBackdrop(page: Page, colour: string, path: string): Promise<Buffer> {
+  // The app's own chrome (search pill, map controls) is DOM over the canvas
+  // and is not the city. Bloom's glass surfaces are translucent, so over black
+  // and over white they differ and would read as layered city, counting every
+  // control as a surface showing through a building. Only the canvas stays.
+  await page.evaluate(() => {
+    if (document.getElementById('city3d-only')) return;
+    const style = document.createElement('style');
+    style.id = 'city3d-only';
+    style.textContent =
+      'body * { visibility: hidden !important; } .maplibregl-canvas-container, .maplibregl-canvas { visibility: visible !important; }';
+    document.head.append(style);
+  });
   await page.evaluate(async (fill) => {
     const map = reliefMap() as unknown as {
       getStyle(): { layers: { id: string; type: string }[] };
@@ -862,7 +874,11 @@ async function overBackdrop(page: Page, colour: string, path: string): Promise<B
  * coverage is 1 − (white − black) / 255. A solid layer covers each pixel
  * fully or not at all (a dither), or by the fade's one share (an alpha).
  */
-async function layeredPct(browser: Browser, black: Buffer, white: Buffer): Promise<number> {
+async function layeredPct(
+  browser: Browser,
+  black: Buffer,
+  white: Buffer,
+): Promise<{ layered: number; covered: number }> {
   const page = await browser.newPage();
   const value = await page.evaluate(
     async ([b, w, mid]) => {
@@ -885,12 +901,15 @@ async function layeredPct(browser: Browser, black: Buffer, white: Buffer): Promi
         covered++;
         if (coverage > mid + 0.1 && coverage < 0.95) layered++;
       }
-      return covered === 0 ? 0 : (100 * layered) / covered;
+      return {
+        layered: covered === 0 ? 0 : (100 * layered) / covered,
+        covered: (100 * covered) / (x.length / 4),
+      };
     },
     [black.toString('base64'), white.toString('base64'), FADE_MID_COVERAGE] as const,
   );
   await page.close();
-  return Number(value.toFixed(2));
+  return { layered: Number(value.layered.toFixed(2)), covered: Number(value.covered.toFixed(2)) };
 }
 
 /**
@@ -900,6 +919,9 @@ async function layeredPct(browser: Browser, black: Buffer, white: Buffer): Promi
  * surfaces behind), 0.3% with the fade dithered (coverage 0 or 1).
  */
 const FADE_MAX_LAYERED_PCT = 2;
+
+/** The least of the view the city must cover over the backdrops, %: a measurement of nothing is not a pass. */
+const FADE_MIN_COVERED_PCT = 20;
 
 /** The zoom fade's share at the mid-fade view's zoom (`BUILDINGS_3D_FADE`). */
 const FADE_MID_COVERAGE =
@@ -1367,11 +1389,16 @@ async function fadeCheck(): Promise<void> {
     16,
   );
   const [black, white] = mid.backdrops ?? [mid.png, mid.png];
-  const layered = await layeredPct(browser, black, white);
-  results.fade = { triangles: mid.triangles, layeredPct: layered };
+  const { layered, covered } = await layeredPct(browser, black, white);
+  results.fade = { triangles: mid.triangles, layeredPct: layered, coveredPct: covered };
   console.error(`fade: ${layered}% of the city's pixels show a surface behind another`);
   if (mid.triangles === 0)
     failures.push('fade: the engine drew no buildings mid-fade (the fixture is not reaching it)');
+  else if (covered < FADE_MIN_COVERED_PCT)
+    // Nothing of the city over the backdrops would read as "no layering" (0%).
+    failures.push(
+      `fade: the city covers ${covered}% of the view over the backdrops (under ${FADE_MIN_COVERED_PCT}%): the measurement saw no city`,
+    );
   else if (layered > FADE_MAX_LAYERED_PCT)
     failures.push(
       `fade: ${layered}% of the city's pixels show a surface behind another (over ${FADE_MAX_LAYERED_PCT}%): walls and streets show through the buildings`,

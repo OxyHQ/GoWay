@@ -9,7 +9,7 @@
 import { type ForwardRefExoticComponent, forwardRef, type RefAttributes } from 'react';
 import { type TextInputInstance, View } from 'react-native';
 import { Search } from '@oxy.so/bloom/search';
-import { GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { Loading } from '@oxy.so/bloom/loading';
 import { RiArrowLeftLine } from '@oxy.so/bloom/icons/RiArrowLeftLine';
 
@@ -53,7 +53,9 @@ export const SearchField: ForwardRefExoticComponent<
   return (
     <View className="flex-row items-center gap-space-8 px-space-16 py-space-8">
       {onBack ? (
-        <GlyphButton
+        <Button
+          appearance="plain"
+          tone="neutral"
           icon={RiArrowLeftLine}
           accessibilityLabel={backLabel ?? t('search.back.default')}
           onPress={onBack}

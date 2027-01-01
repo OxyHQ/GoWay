@@ -36,6 +36,7 @@ import { CategoryShortcuts } from './CategoryShortcuts';
 import { PlaceDetails } from './PlaceDetails';
 import { PlaceRow, SearchResultRow } from './ResultRows';
 import { SearchField } from './SearchField';
+import { SiteFooter } from './SiteFooter';
 import {
   FailureState,
   NoResultsState,
@@ -123,7 +124,12 @@ export function ExploreBody({
   if (explore.selection)
     return <SelectionBody explore={explore} renderPlaceActions={renderPlaceActions} />;
   if (explore.mode === 'search') return <SearchBody explore={explore} />;
-  return <BrowseBody explore={explore} />;
+  return (
+    <>
+      <BrowseBody explore={explore} />
+      <SiteFooter />
+    </>
+  );
 }
 
 // ── Browse ──────────────────────────────────────────────────────────────────
