@@ -6,6 +6,8 @@
  * Every claim here is one the README or the app makes today. Change it with the
  * product, and move `HOME_UPDATED` (and `public/sitemap.xml`) when the words do.
  */
+import { FOOTER_EN, SITE_LINKS } from '../lib/messages/footer.ts';
+
 export const SITE = 'https://goway.to';
 export const HOME_URL = `${SITE}/`;
 /** The sitemap's <lastmod> for the home page. */
@@ -103,6 +105,14 @@ function homeHead() {
   ].join('');
 }
 
+/** The ecosystem links, plain anchors with no `rel`: the hydrated footer carries the same ones. */
+function homeFooter() {
+  const links = SITE_LINKS.map(
+    ({ href, labelKey }) => `<a href="${href}">${escapeHtml(FOOTER_EN[labelKey])}</a>`,
+  ).join(' · ');
+  return `<footer>${links}</footer>`;
+}
+
 /**
  * It sits inside `#root`, so React replaces it when the app mounts. The
  * export's reset stops the body scrolling, so this scrolls itself.
@@ -123,6 +133,7 @@ function homeBody() {
 <p>${escapeHtml(HOME_INTRO)}</p>
 ${sections}
 <p><a href="/attribution">Map data and credits</a> · <a href="https://github.com/OxyHQ/GoWay/tree/main/docs/developers">Developer documentation</a></p>
+${homeFooter()}
 </main>`;
 }
 

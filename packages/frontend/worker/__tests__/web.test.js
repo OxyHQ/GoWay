@@ -99,6 +99,19 @@ describe('the home page', () => {
     expect(html).toContain('<div id="root"><main');
   });
 
+  test('links Mention and Oxy with plain, followable anchors', async () => {
+    const html = await (await get('/')).text();
+    const anchors = html.match(/<a\b[^>]*>[^<]*<\/a>/g) ?? [];
+    for (const [href, label] of [
+      ['https://mention.org/', 'Mention'],
+      ['https://oxy.so/', 'Built by Oxy'],
+    ]) {
+      expect(anchors).toContain(`<a href="${href}">${label}</a>`);
+      expect(count(html, new RegExp(`<a [^>]*href="${href.replaceAll('/', '\\/')}"`, 'g'))).toBe(1);
+    }
+    expect(html).not.toMatch(/<a\b[^>]*rel="[^"]*(nofollow|sponsored|ugc)/);
+  });
+
   test('describes the organization, the site and the app', async () => {
     const html = await (await get('/')).text();
     const json = /<script type="application\/ld\+json">([\s\S]*?)<\/script>/.exec(html)?.[1];
