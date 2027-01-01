@@ -25,7 +25,7 @@ const en: Messages = {
   'map.myLocationHint': 'Centres the map on you. GoWay asks for location only when you tap this.',
   'map.locationDenied': 'Location is off for GoWay. You can still search and browse the map.',
   'map.resetNorth': 'Reset to north',
-  'map.askAlia': 'Ask Alia',
+  'map.askAlia': 'Ask Gemies',
   'map.actions': 'Map actions',
   'map.contribute': 'Contribute',
   'map.aliaClientContext':
@@ -50,7 +50,7 @@ const es: Messages = {
   'map.locationDenied':
     'La ubicación está desactivada para GoWay. Puedes seguir buscando y explorando el mapa.',
   'map.resetNorth': 'Orientar al norte',
-  'map.askAlia': 'Preguntar a Alia',
+  'map.askAlia': 'Preguntar a Gemies',
   'map.actions': 'Acciones del mapa',
   'map.contribute': 'Contribuir',
   'map.aliaClientContext':
