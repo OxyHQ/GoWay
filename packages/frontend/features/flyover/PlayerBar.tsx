@@ -11,7 +11,7 @@
  */
 import { type ReactNode, useState } from 'react';
 import { View } from 'react-native';
-import { GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { useClaimBottomEdge, windowEdgeGap } from '@oxy.so/bloom/layout';
 import { PlayButton, PlaybackProgress } from '@oxy.so/bloom/media-controls';
 import { Text } from '@oxy.so/bloom/typography';
@@ -66,7 +66,9 @@ export function PlayerBar({
           </Text>
         ) : null}
         <View className="flex-row items-center gap-space-8">
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
             icon={RiSkipBackFill}
             size={36}
             onPress={() => player.skip(-1)}
@@ -79,7 +81,9 @@ export function PlayerBar({
             subject={subject}
             testID={testID ? `${testID}-play` : undefined}
           />
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
             icon={RiSkipForwardFill}
             size={36}
             onPress={() => player.skip(1)}
@@ -96,7 +100,9 @@ export function PlayerBar({
             />
           </View>
           {trailing}
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
             icon={RiCloseLine}
             size={36}
             onPress={onClose}
