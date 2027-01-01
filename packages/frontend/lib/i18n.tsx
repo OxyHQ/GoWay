@@ -3,6 +3,7 @@ import { matchLanguageTag, normalizeLanguageTag } from '@goway.to/sdk';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
 import { CREDITS_EN, CREDITS_ES } from './messages/credits';
+import { FOOTER_EN, FOOTER_ES } from './messages/footer';
 import { PRODUCTS_EN, PRODUCTS_ES } from './messages/products';
 import { SAVED_EN, SAVED_ES } from './messages/saved';
 import { SEARCH_EN, SEARCH_ES } from './messages/search';
@@ -38,6 +39,7 @@ const en: Messages = {
   ...SAVED_EN,
   ...TRANSIT_EN,
   ...CREDITS_EN,
+  ...FOOTER_EN,
   ...LISTS_EN,
   ...SEARCH_EN,
 };
@@ -63,6 +65,7 @@ const es: Messages = {
   ...SAVED_ES,
   ...TRANSIT_ES,
   ...CREDITS_ES,
+  ...FOOTER_ES,
   ...LISTS_ES,
   ...SEARCH_ES,
 };
