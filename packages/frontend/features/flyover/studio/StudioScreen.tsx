@@ -29,7 +29,7 @@ import { Platform, ScrollView, Share, View, useWindowDimensions } from 'react-na
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { usePrefersReducedMotion, writeClipboardText } from '@oxy.so/bloom/hooks';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Button, GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { useClaimBottomEdge, useClaimTopEdge, windowEdgeGap } from '@oxy.so/bloom/layout';
 import {
   SegmentedControl,
@@ -462,7 +462,9 @@ export function StudioScreen() {
         >
           Add this view
         </Button>
-        <GlyphButton
+        <Button
+          appearance="plain"
+          tone="neutral"
           icon={RiArrowGoBackLine}
           size={36}
           onPress={editor.undo}
@@ -470,7 +472,9 @@ export function StudioScreen() {
           accessibilityLabel="Undo"
           testID="studio-undo"
         />
-        <GlyphButton
+        <Button
+          appearance="plain"
+          tone="neutral"
           icon={RiArrowGoForwardLine}
           size={36}
           onPress={editor.redo}
@@ -478,7 +482,9 @@ export function StudioScreen() {
           accessibilityLabel="Redo"
           testID="studio-redo"
         />
-        <GlyphButton
+        <Button
+          appearance="plain"
+          tone="neutral"
           icon={RiDeleteBinLine}
           size={36}
           onPress={editor.clear}
@@ -500,7 +506,9 @@ export function StudioScreen() {
             <Text className="text-body font-semibold text-foreground">
               {`Keyframe ${tour.keyframes.indexOf(selected) + 1}`}
             </Text>
-            <GlyphButton
+            <Button
+              appearance="plain"
+              tone="neutral"
               icon={RiDeleteBinLine}
               size={32}
               onPress={() => editor.removeKeyframe(selected.id)}
@@ -687,7 +695,9 @@ export function StudioScreen() {
         style={{ paddingTop: windowEdgeGap(insets.top) }}
       >
         <View className="flex-row items-center gap-space-8 rounded-radius-max bg-card py-space-4 pl-space-4 pr-space-16 shadow-m">
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
             icon={RiArrowLeftLine}
             size={36}
             onPress={() => router.replace('/')}

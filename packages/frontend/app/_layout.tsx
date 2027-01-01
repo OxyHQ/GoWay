@@ -4,6 +4,7 @@
 // react-native-web's base View reset. Pairs with postcss.config.mjs.
 import '../global.css';
 
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
@@ -82,23 +83,25 @@ export default function RootLayout() {
           storage={themeStorage}
           imageResolver={(id, variant) => oxyServices.assets.publicUrl(id, variant ?? 'thumb')}
         >
-          <OxyProvider oxyServices={oxyServices} clientId={OXY_CLIENT_ID} queryClient={queryClient}>
-            {/* Renders nothing itself — it pushes to the toast store that
-                OxyProvider's own <ToastOutlet /> renders. */}
-            <ConnectionStatusToasts />
-            <AccountColor />
-            <LocaleProvider>
-              <PortalProvider>
-                <Stack screenOptions={{ headerShown: false }}>
-                  {/* 2D → 3D: the scene's poster scales in over a fade,
-                      rather than a sideways push away from the map. */}
-                  <Stack.Screen name="street3d/[sceneId]" options={{ animation: 'fade' }} />
-                </Stack>
-                <StatusBar style="auto" />
-                <PortalOutlet />
-              </PortalProvider>
-            </LocaleProvider>
-          </OxyProvider>
+          <QueryClientProvider client={queryClient}>
+            <OxyProvider oxyServices={oxyServices} clientId={OXY_CLIENT_ID}>
+              {/* Renders nothing itself — it pushes to the toast store that
+                  OxyProvider's own <ToastOutlet /> renders. */}
+              <ConnectionStatusToasts />
+              <AccountColor />
+              <LocaleProvider>
+                <PortalProvider>
+                  <Stack screenOptions={{ headerShown: false }}>
+                    {/* 2D → 3D: the scene's poster scales in over a fade,
+                        rather than a sideways push away from the map. */}
+                    <Stack.Screen name="street3d/[sceneId]" options={{ animation: 'fade' }} />
+                  </Stack>
+                  <StatusBar style="auto" />
+                  <PortalOutlet />
+                </PortalProvider>
+              </LocaleProvider>
+            </OxyProvider>
+          </QueryClientProvider>
         </BloomProvider>
       </GestureHandlerRootView>
     </SafeAreaProvider>

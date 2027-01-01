@@ -15,7 +15,7 @@
 import { useCallback } from 'react';
 import { View } from 'react-native';
 import type { TravelMode } from '@goway.to/sdk';
-import { Button, GlyphButton } from '@oxy.so/bloom/button';
+import { Button } from '@oxy.so/bloom/button';
 import { Divider } from '@oxy.so/bloom/divider';
 import { Loading } from '@oxy.so/bloom/loading';
 import { Text } from '@oxy.so/bloom/typography';
@@ -63,7 +63,9 @@ export function DirectionsHeader({ directions, testID }: DirectionsHeaderProps) 
   return (
     <View className="gap-space-8 px-space-16 py-space-8" testID={testID}>
       <View className="flex-row items-start gap-space-8">
-        <GlyphButton
+        <Button
+          appearance="plain"
+          tone="neutral"
           icon={RiArrowLeftLine}
           size={36}
           accessibilityLabel="Leave directions and go back to the map"
@@ -85,7 +87,9 @@ export function DirectionsHeader({ directions, testID }: DirectionsHeaderProps) 
         {/* Swap reverses the WHOLE itinerary — see `useDirections`. Disabled
             rather than hidden while there is nothing to reverse, so the control
             does not appear and disappear under the user's thumb. */}
-        <GlyphButton
+        <Button
+          appearance="plain"
+          tone="neutral"
           icon={RiArrowUpDownLine}
           size={36}
           disabled={stops.every((stop) => stop == null)}
@@ -169,10 +173,12 @@ function StopField({
       </View>
 
       {stop ? (
-        <GlyphButton
+        <Button
+          appearance="plain"
+          tone="neutral"
           icon={RiCloseLine}
           size={28}
-          glyphSize={14}
+          iconSize={14}
           accessibilityLabel={`Clear the ${name.toLowerCase()}`}
           onPress={() => directions.clearStop(index)}
         />
@@ -183,26 +189,32 @@ function StopField({
           an optimised sequence, and nothing claims one. */}
       {intermediate ? (
         <View className="flex-row items-center">
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
             icon={RiArrowUpLine}
             size={28}
-            glyphSize={14}
+            iconSize={14}
             disabled={index <= 1}
             accessibilityLabel={`Move ${name.toLowerCase()} earlier in the route`}
             onPress={() => directions.moveStop(index, -1)}
           />
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
             icon={RiArrowDownLine}
             size={28}
-            glyphSize={14}
+            iconSize={14}
             disabled={index >= total - 2}
             accessibilityLabel={`Move ${name.toLowerCase()} later in the route`}
             onPress={() => directions.moveStop(index, 1)}
           />
-          <GlyphButton
+          <Button
+            appearance="plain"
+            tone="neutral"
             icon={RiDeleteBinLine}
             size={28}
-            glyphSize={14}
+            iconSize={14}
             accessibilityLabel={`Remove ${name.toLowerCase()} from the route`}
             onPress={() => directions.removeStop(index)}
           />

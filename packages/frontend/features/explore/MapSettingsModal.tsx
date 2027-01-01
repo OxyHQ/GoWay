@@ -47,12 +47,11 @@ import {
   SegmentedControlItem,
   SegmentedControlItemText,
 } from '@oxy.so/bloom/segmented-control';
+import { GroupedSection, GroupedSectionItem } from '@oxy.so/bloom/grouped-section';
 import {
-  SettingsCard,
   SettingsModal,
   type SettingsModalPage,
   type SettingsNavItem,
-  SettingsRow,
   SettingsSection,
   SettingsValueField,
 } from '@oxy.so/bloom/settings-modal/modal';
@@ -243,127 +242,143 @@ export function MapSettingsModal({
   const content: Record<MapSettingsPageId, React.ReactNode> = {
     map: (
       <View className="gap-space-24">
-        <SettingsCard>
-          <SettingsRow label={say(MAP_SETTINGS_COPY.view)} testID="map-settings-view-row">
-            <SegmentedControl<ViewMode>
-              type="radio"
-              size="sm"
-              label={say(MAP_SETTINGS_COPY.view)}
-              value={tilted ? '3d' : '2d'}
-              onValueChange={(next) => onTiltChange(next === '3d')}
-              testID="map-settings-view"
-            >
-              <SegmentedControlItem
-                value="2d"
-                accessibilityHint={say(MAP_SETTINGS_COPY.flatHint)}
-                testID="map-settings-view-2d"
+        <GroupedSection>
+          <GroupedSectionItem
+            title={say(MAP_SETTINGS_COPY.view)}
+            testID="map-settings-view-row"
+            wrapControl
+            rightElement={
+              <SegmentedControl<ViewMode>
+                type="radio"
+                size="sm"
+                label={say(MAP_SETTINGS_COPY.view)}
+                value={tilted ? '3d' : '2d'}
+                onValueChange={(next) => onTiltChange(next === '3d')}
+                testID="map-settings-view"
               >
-                <SegmentedControlItemText>{say(MAP_SETTINGS_COPY.flat)}</SegmentedControlItemText>
-              </SegmentedControlItem>
-              <SegmentedControlItem
-                value="3d"
-                accessibilityHint={say(MAP_SETTINGS_COPY.tiltedHint)}
-                testID="map-settings-view-3d"
-              >
-                <SegmentedControlItemText>{say(MAP_SETTINGS_COPY.tilted)}</SegmentedControlItemText>
-              </SegmentedControlItem>
-            </SegmentedControl>
-          </SettingsRow>
+                <SegmentedControlItem
+                  value="2d"
+                  accessibilityHint={say(MAP_SETTINGS_COPY.flatHint)}
+                  testID="map-settings-view-2d"
+                >
+                  <SegmentedControlItemText>{say(MAP_SETTINGS_COPY.flat)}</SegmentedControlItemText>
+                </SegmentedControlItem>
+                <SegmentedControlItem
+                  value="3d"
+                  accessibilityHint={say(MAP_SETTINGS_COPY.tiltedHint)}
+                  testID="map-settings-view-3d"
+                >
+                  <SegmentedControlItemText>
+                    {say(MAP_SETTINGS_COPY.tilted)}
+                  </SegmentedControlItemText>
+                </SegmentedControlItem>
+              </SegmentedControl>
+            }
+          />
           {layout.features.map.map((state) => (
             <Fragment key={state.id}>
               <FeatureRow state={state} say={say} />
               {state.id === 'citySky' && state.on && onChangeTime ? (
-                <SettingsRow
-                  label={say(MAP_SETTINGS_COPY.timeOfDay)}
+                <GroupedSectionItem
+                  title={say(MAP_SETTINGS_COPY.timeOfDay)}
                   description={say(MAP_SETTINGS_COPY.timeOfDayHint)}
                   testID="map-settings-time-of-day-row"
-                >
-                  <Button
-                    size="sm"
-                    appearance="outline"
-                    onPress={onChangeTime}
-                    testID="map-settings-change-time"
-                  >
-                    {say(MAP_SETTINGS_COPY.changeTime)}
-                  </Button>
-                </SettingsRow>
+                  rightElement={
+                    <Button
+                      size="sm"
+                      appearance="outline"
+                      onPress={onChangeTime}
+                      testID="map-settings-change-time"
+                    >
+                      {say(MAP_SETTINGS_COPY.changeTime)}
+                    </Button>
+                  }
+                />
               ) : null}
             </Fragment>
           ))}
-        </SettingsCard>
+        </GroupedSection>
         <SettingsSection
           description={say(styleFixed ? MAP_STYLE_COPY.fixedLight : MAP_STYLE_COPY.lightHint)}
         >
-          <SettingsCard>
-            <SettingsRow
-              label={say(MAP_STYLE_COPY.style)}
+          <GroupedSection>
+            <GroupedSectionItem
+              title={say(MAP_STYLE_COPY.style)}
               description={say(MAP_STYLE_LABELS[style].name)}
               testID="map-settings-style-row"
-            >
-              {onChooseStyle ? (
-                <Button
-                  size="sm"
-                  appearance="outline"
-                  onPress={onChooseStyle}
-                  testID="map-settings-choose-style"
-                >
-                  {say(MAP_STYLE_COPY.choose)}
-                </Button>
-              ) : null}
-            </SettingsRow>
-            <SettingsRow label={say(MAP_STYLE_COPY.light)} testID="map-settings-light-row">
-              <SegmentedControl<MapLightMode>
-                type="radio"
-                size="sm"
-                label={say(MAP_STYLE_COPY.light)}
-                value={light}
-                disabled={styleFixed}
-                onValueChange={(mode) => mapFeatureStore.setLight(mode)}
-                testID="map-settings-light"
-              >
-                {MAP_LIGHT_MODES.map((mode) => (
-                  <SegmentedControlItem
-                    key={mode}
-                    value={mode}
-                    testID={`map-settings-light-${mode}`}
+              rightElement={
+                onChooseStyle ? (
+                  <Button
+                    size="sm"
+                    appearance="outline"
+                    onPress={onChooseStyle}
+                    testID="map-settings-choose-style"
                   >
-                    <SegmentedControlItemText>
-                      {say(MAP_LIGHT_MODE_LABELS[mode])}
-                    </SegmentedControlItemText>
-                  </SegmentedControlItem>
-                ))}
-              </SegmentedControl>
-            </SettingsRow>
-          </SettingsCard>
+                    {say(MAP_STYLE_COPY.choose)}
+                  </Button>
+                ) : null
+              }
+            />
+            <GroupedSectionItem
+              title={say(MAP_STYLE_COPY.light)}
+              testID="map-settings-light-row"
+              wrapControl
+              rightElement={
+                <SegmentedControl<MapLightMode>
+                  type="radio"
+                  size="sm"
+                  label={say(MAP_STYLE_COPY.light)}
+                  value={light}
+                  disabled={styleFixed}
+                  onValueChange={(mode) => mapFeatureStore.setLight(mode)}
+                  testID="map-settings-light"
+                >
+                  {MAP_LIGHT_MODES.map((mode) => (
+                    <SegmentedControlItem
+                      key={mode}
+                      value={mode}
+                      testID={`map-settings-light-${mode}`}
+                    >
+                      <SegmentedControlItemText>
+                        {say(MAP_LIGHT_MODE_LABELS[mode])}
+                      </SegmentedControlItemText>
+                    </SegmentedControlItem>
+                  ))}
+                </SegmentedControl>
+              }
+            />
+          </GroupedSection>
         </SettingsSection>
         <SettingsSection description={say(MAP_SETTINGS_COPY.performanceHint)}>
-          <SettingsCard>
-            <SettingsRow
-              label={say(MAP_SETTINGS_COPY.performance)}
+          <GroupedSection>
+            <GroupedSectionItem
+              title={say(MAP_SETTINGS_COPY.performance)}
               testID="map-settings-performance-row"
-            >
-              <SegmentedControl<PerformanceMode>
-                type="radio"
-                size="sm"
-                label={say(MAP_SETTINGS_COPY.performance)}
-                value={performance}
-                onValueChange={(mode) => mapFeatureStore.setPerformance(mode)}
-                testID="map-settings-performance"
-              >
-                {PERFORMANCE_CHOICES.map(([value, key]) => (
-                  <SegmentedControlItem
-                    key={value}
-                    value={value}
-                    testID={`map-settings-performance-${value}`}
-                  >
-                    <SegmentedControlItemText>
-                      {say(MAP_SETTINGS_COPY[key])}
-                    </SegmentedControlItemText>
-                  </SegmentedControlItem>
-                ))}
-              </SegmentedControl>
-            </SettingsRow>
-          </SettingsCard>
+              wrapControl
+              rightElement={
+                <SegmentedControl<PerformanceMode>
+                  type="radio"
+                  size="sm"
+                  label={say(MAP_SETTINGS_COPY.performance)}
+                  value={performance}
+                  onValueChange={(mode) => mapFeatureStore.setPerformance(mode)}
+                  testID="map-settings-performance"
+                >
+                  {PERFORMANCE_CHOICES.map(([value, key]) => (
+                    <SegmentedControlItem
+                      key={value}
+                      value={value}
+                      testID={`map-settings-performance-${value}`}
+                    >
+                      <SegmentedControlItemText>
+                        {say(MAP_SETTINGS_COPY[key])}
+                      </SegmentedControlItemText>
+                    </SegmentedControlItem>
+                  ))}
+                </SegmentedControl>
+              }
+            />
+          </GroupedSection>
         </SettingsSection>
       </View>
     ),
@@ -371,83 +386,94 @@ export function MapSettingsModal({
     // the Labs page alone.
     layers: (
       <SettingsSection>
-        <SettingsCard>
+        <GroupedSection>
           {layout.features.layers.map((state) => (
             <FeatureRow key={state.id} state={state} say={say} />
           ))}
           {features.on('flyover') ? (
-            <SettingsRow label={say(MAP_SETTINGS_COPY.studio)}>
-              <Button
-                size="sm"
-                appearance="outline"
-                onPress={() => navigate('/studio')}
-                testID="map-settings-open-studio"
-              >
-                {say(MAP_SETTINGS_COPY.open)}
-              </Button>
-            </SettingsRow>
+            <GroupedSectionItem
+              title={say(MAP_SETTINGS_COPY.studio)}
+              rightElement={
+                <Button
+                  size="sm"
+                  appearance="outline"
+                  onPress={() => navigate('/studio')}
+                  testID="map-settings-open-studio"
+                >
+                  {say(MAP_SETTINGS_COPY.open)}
+                </Button>
+              }
+            />
           ) : null}
-        </SettingsCard>
+        </GroupedSection>
       </SettingsSection>
     ),
     labs: (
       <SettingsSection description={say(MAP_SETTINGS_COPY.labsHint)}>
-        <SettingsCard>
-          <SettingsRow label={say(MAP_SETTINGS_COPY.hideLabs)}>
-            <Button
-              size="sm"
-              appearance="outline"
-              tone="neutral"
-              onPress={() => mapFeatureStore.setLabs(false)}
-              testID="map-settings-hide-labs"
-            >
-              {say(MAP_SETTINGS_COPY.hideLabs)}
-            </Button>
-          </SettingsRow>
-        </SettingsCard>
+        <GroupedSection>
+          <GroupedSectionItem
+            title={say(MAP_SETTINGS_COPY.hideLabs)}
+            rightElement={
+              <Button
+                size="sm"
+                appearance="outline"
+                tone="neutral"
+                onPress={() => mapFeatureStore.setLabs(false)}
+                testID="map-settings-hide-labs"
+              >
+                {say(MAP_SETTINGS_COPY.hideLabs)}
+              </Button>
+            }
+          />
+        </GroupedSection>
       </SettingsSection>
     ),
     general: (
-      <SettingsCard>
-        <SettingsRow label={say(MAP_SETTINGS_COPY.appearance)}>
-          <SegmentedControl<ThemeMode>
-            type="radio"
-            size="sm"
-            label={say(MAP_SETTINGS_COPY.appearance)}
-            value={mode === 'adaptive' ? 'system' : mode}
-            onValueChange={setMode}
-            testID="map-settings-theme"
-          >
-            {THEME_MODES.map(([value, key]) => (
-              <SegmentedControlItem
-                key={value}
-                value={value}
-                testID={`map-settings-theme-${value}`}
-              >
-                <SegmentedControlItemText>{say(MAP_SETTINGS_COPY[key])}</SegmentedControlItemText>
-              </SegmentedControlItem>
-            ))}
-          </SegmentedControl>
-        </SettingsRow>
-        <SettingsRow
-          label={say(MAP_SETTINGS_COPY.language)}
+      <GroupedSection>
+        <GroupedSectionItem
+          title={say(MAP_SETTINGS_COPY.appearance)}
+          wrapControl
+          rightElement={
+            <SegmentedControl<ThemeMode>
+              type="radio"
+              size="sm"
+              label={say(MAP_SETTINGS_COPY.appearance)}
+              value={mode === 'adaptive' ? 'system' : mode}
+              onValueChange={setMode}
+              testID="map-settings-theme"
+            >
+              {THEME_MODES.map(([value, key]) => (
+                <SegmentedControlItem
+                  key={value}
+                  value={value}
+                  testID={`map-settings-theme-${value}`}
+                >
+                  <SegmentedControlItemText>{say(MAP_SETTINGS_COPY[key])}</SegmentedControlItemText>
+                </SegmentedControlItem>
+              ))}
+            </SegmentedControl>
+          }
+        />
+        <GroupedSectionItem
+          title={say(MAP_SETTINGS_COPY.language)}
           description={say(MAP_SETTINGS_COPY.languageHint)}
-        >
-          <SettingsValueField muted>{languageName(locale)}</SettingsValueField>
-        </SettingsRow>
-      </SettingsCard>
+          rightElement={<SettingsValueField muted>{languageName(locale)}</SettingsValueField>}
+        />
+      </GroupedSection>
     ),
     about: (
       <View className="gap-space-24">
         <SettingsSection description={say(MAP_SETTINGS_COPY.privacy)}>
-          <SettingsCard>
-            <SettingsRow label={say(MAP_SETTINGS_COPY.version)}>
-              <SettingsValueField muted>{version}</SettingsValueField>
-            </SettingsRow>
-            <SettingsRow label={say(MAP_SETTINGS_COPY.build)}>
-              <SettingsValueField muted>{build}</SettingsValueField>
-            </SettingsRow>
-          </SettingsCard>
+          <GroupedSection>
+            <GroupedSectionItem
+              title={say(MAP_SETTINGS_COPY.version)}
+              rightElement={<SettingsValueField muted>{version}</SettingsValueField>}
+            />
+            <GroupedSectionItem
+              title={say(MAP_SETTINGS_COPY.build)}
+              rightElement={<SettingsValueField muted>{build}</SettingsValueField>}
+            />
+          </GroupedSection>
         </SettingsSection>
 
         {CREDIT_SECTIONS.map((section) => (
@@ -459,22 +485,26 @@ export function MapSettingsModal({
             }
             testID={`map-settings-credit-${section.id}`}
           >
-            <SettingsCard>
+            <GroupedSection>
               {section.links.map((link) => (
-                <SettingsRow key={link.href} label={link.label}>
-                  <Button
-                    size="sm"
-                    appearance="plain"
-                    tone="neutral"
-                    accessibilityRole="link"
-                    accessibilityLabel={`${say(MAP_SETTINGS_COPY.open)} ${link.label}`}
-                    onPress={() => openLink(link.href)}
-                  >
-                    {say(MAP_SETTINGS_COPY.open)}
-                  </Button>
-                </SettingsRow>
+                <GroupedSectionItem
+                  key={link.href}
+                  title={link.label}
+                  rightElement={
+                    <Button
+                      size="sm"
+                      appearance="plain"
+                      tone="neutral"
+                      accessibilityRole="link"
+                      accessibilityLabel={`${say(MAP_SETTINGS_COPY.open)} ${link.label}`}
+                      onPress={() => openLink(link.href)}
+                    >
+                      {say(MAP_SETTINGS_COPY.open)}
+                    </Button>
+                  }
+                />
               ))}
-            </SettingsCard>
+            </GroupedSection>
             {section.notices.map((notice) => (
               // Verbatim, in the licensor's language: a licence notice is quoted.
               <Text
@@ -487,72 +517,80 @@ export function MapSettingsModal({
           </SettingsSection>
         ))}
 
-        <SettingsCard>
-          <SettingsRow label={say(MAP_SETTINGS_COPY.creditsAll)}>
-            <Button
-              size="sm"
-              appearance="outline"
-              accessibilityRole="link"
-              onPress={() => navigate('/attribution')}
-              testID="map-settings-attribution"
-            >
-              {say(MAP_SETTINGS_COPY.open)}
-            </Button>
-          </SettingsRow>
-        </SettingsCard>
+        <GroupedSection>
+          <GroupedSectionItem
+            title={say(MAP_SETTINGS_COPY.creditsAll)}
+            rightElement={
+              <Button
+                size="sm"
+                appearance="outline"
+                accessibilityRole="link"
+                onPress={() => navigate('/attribution')}
+                testID="map-settings-attribution"
+              >
+                {say(MAP_SETTINGS_COPY.open)}
+              </Button>
+            }
+          />
+        </GroupedSection>
 
         {liveSources.length > 0 ? (
           <SettingsSection
             label={say(MAP_SETTINGS_COPY.liveSources)}
             testID="map-settings-live-sources"
           >
-            <SettingsCard>
+            <GroupedSection>
               {liveSources.map((source) => (
-                <SettingsRow key={source.id} label={source.name}>
-                  <View className="flex-row flex-wrap justify-end">
-                    {[source.attribution, source.licence].map((link) => (
-                      <Button
-                        key={link.href}
-                        size="sm"
-                        appearance="plain"
-                        tone="neutral"
-                        accessibilityRole="link"
-                        onPress={() => openLink(link.href)}
-                      >
-                        {link.label}
-                      </Button>
-                    ))}
-                  </View>
-                </SettingsRow>
+                <GroupedSectionItem
+                  key={source.id}
+                  title={source.name}
+                  rightElement={
+                    <View className="flex-row flex-wrap justify-end">
+                      {[source.attribution, source.licence].map((link) => (
+                        <Button
+                          key={link.href}
+                          size="sm"
+                          appearance="plain"
+                          tone="neutral"
+                          accessibilityRole="link"
+                          onPress={() => openLink(link.href)}
+                        >
+                          {link.label}
+                        </Button>
+                      ))}
+                    </View>
+                  }
+                />
               ))}
-            </SettingsCard>
+            </GroupedSection>
           </SettingsSection>
         ) : null}
 
         {landmarks.length > 0 ? (
           <SettingsSection label={say(MAP_SETTINGS_COPY.landmarkModels)}>
-            <SettingsCard>
+            <GroupedSection>
               {landmarks.map(({ entry }) => (
-                <SettingsRow
+                <GroupedSectionItem
                   key={entry.id}
-                  label={entry.name}
+                  title={entry.name}
                   description={`${entry.licence.spdx} · ${entry.licence.author}`}
-                >
-                  {/^https:\/\//.test(entry.licence.source) ? (
-                    <Button
-                      size="sm"
-                      appearance="plain"
-                      tone="neutral"
-                      accessibilityRole="link"
-                      accessibilityLabel={`${say(MAP_SETTINGS_COPY.open)} ${entry.name}`}
-                      onPress={() => openLink(entry.licence.source)}
-                    >
-                      {say(MAP_SETTINGS_COPY.open)}
-                    </Button>
-                  ) : null}
-                </SettingsRow>
+                  rightElement={
+                    /^https:\/\//.test(entry.licence.source) ? (
+                      <Button
+                        size="sm"
+                        appearance="plain"
+                        tone="neutral"
+                        accessibilityRole="link"
+                        accessibilityLabel={`${say(MAP_SETTINGS_COPY.open)} ${entry.name}`}
+                        onPress={() => openLink(entry.licence.source)}
+                      >
+                        {say(MAP_SETTINGS_COPY.open)}
+                      </Button>
+                    ) : null
+                  }
+                />
               ))}
-            </SettingsCard>
+            </GroupedSection>
           </SettingsSection>
         ) : null}
       </View>
@@ -617,14 +655,19 @@ function FeatureRow({ state, say }: { state: MapFeatureState; say: Say }) {
   const description = note ? `${say(labels.description)} ${note}.` : say(labels.description);
 
   return (
-    <SettingsRow label={name} description={description} testID={`map-settings-feature-${state.id}`}>
-      <Switch
-        checked={state.on}
-        disabled={blocked || fromPage}
-        onCheckedChange={(on) => mapFeatureStore.setChoice(state.id, on)}
-        accessibilityLabel={name}
-        testID={`map-settings-switch-${state.id}`}
-      />
-    </SettingsRow>
+    <GroupedSectionItem
+      title={name}
+      description={description}
+      testID={`map-settings-feature-${state.id}`}
+      rightElement={
+        <Switch
+          checked={state.on}
+          disabled={blocked || fromPage}
+          onCheckedChange={(on) => mapFeatureStore.setChoice(state.id, on)}
+          accessibilityLabel={name}
+          testID={`map-settings-switch-${state.id}`}
+        />
+      }
+    />
   );
 }
