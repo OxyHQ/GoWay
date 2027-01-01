@@ -71,13 +71,13 @@ try {
 
   const narrow = samples.at(-1);
   const wide = samples.find((sample) => sample.width === 1440);
-  for (const label of ['Ask Alia', 'Organization lists', 'More']) {
+  for (const label of ['Ask Gemies', 'Organization lists', 'More']) {
     assert(
       narrow.buttons.some((button) => button.label === label),
       `missing narrow action: ${label}`,
     );
   }
-  for (const label of ['Ask Alia', 'Organization lists', 'Saved', 'Contribute']) {
+  for (const label of ['Ask Gemies', 'Organization lists', 'Saved', 'Contribute']) {
     assert(
       wide.buttons.some((button) => button.label === label),
       `missing wide action: ${label}`,
