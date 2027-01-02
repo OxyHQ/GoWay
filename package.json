@@ -78,9 +78,9 @@
     "typescript": "^5.9.3"
   },
   "overrides": {
-    "@oxy.so/core": "7.95.3",
-    "@oxy.so/contracts": "7.31.0",
-    "@oxy.so/bloom": "24.5.0",
+    "@oxy.so/core": "7.98.0",
+    "@oxy.so/contracts": "7.34.0",
+    "@oxy.so/bloom": "24.12.0",
     "@oxy.so/protocol": "1.11.2",
     "@oxy.so/services": "15.4.0",
     "lightningcss": "1.30.1",
@@ -88,9 +88,9 @@
     "expo-modules-core": "58.0.23"
   },
   "resolutions": {
-    "@oxy.so/core": "7.95.3",
-    "@oxy.so/contracts": "7.31.0",
-    "@oxy.so/bloom": "24.5.0",
+    "@oxy.so/core": "7.98.0",
+    "@oxy.so/contracts": "7.34.0",
+    "@oxy.so/bloom": "24.12.0",
     "lightningcss": "1.30.1",
     "react-native-css": "3.1.0-rc.0",
     "expo-modules-core": "58.0.23"
